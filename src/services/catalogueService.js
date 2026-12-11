@@ -1,29 +1,31 @@
-const REQUIRED_KEYS = ['id', 'title', 'slug', 'category', 'description', 'thumbnail', 'entryPath', 'version', 'status'];
+const VALID_STATUSES = new Set(['draft', 'testing', 'published', 'maintenance', 'restricted']);
 
-export function validateGameRecord(game) {
-  if (!game || typeof game !== 'object') return { valid: false, reason: 'Invalid object' };
-  for (const key of REQUIRED_KEYS) {
-    if (typeof game[key] !== 'string' || !game[key].trim()) {
-      return { valid: false, reason: `Missing required field: ${key}` };
-    }
-  }
-  if (!game.entryPath.startsWith('/games/') || !game.entryPath.endsWith('.html')) {
-    return { valid: false, reason: `Invalid entryPath: ${game.entryPath}` };
-  }
-  if (!game.thumbnail.startsWith('/assets/')) {
-    return { valid: false, reason: `Invalid thumbnail path: ${game.thumbnail}` };
-  }
-  return { valid: true };
+export function normalizeAssetPath(relPath) {
+  if (!relPath || typeof relPath !== 'string') return '';
+  if (/^(?:https?:|data:|javascript:)/i.test(relPath)) return '';
+  return '/' + relPath.replace(/^\/+/, '');
 }
 
-export async function fetchPublishedGames() {
-  const res = await fetch('/games.json', { cache: 'no-cache' });
-  if (!res.ok) {
-    throw new Error(`Failed to load games catalogue (${res.status})`);
+export function filterCatalogueGames(rawGames, options = {}) {
+  const { includeDevPreview = false } = options;
+  if (!Array.isArray(rawGames)) return [];
+
+  return rawGames
+    .filter((item) => item && typeof item.slug === 'string' && VALID_STATUSES.has(item.status))
+    .map((item) => ({
+      ...item,
+      entryUrl: normalizeAssetPath(item.entry),
+      thumbnailUrl: normalizeAssetPath(item.thumbnail)
+    }))
+    .filter((item) => item.entryUrl && item.thumbnailUrl)
+    .filter((item) => (includeDevPreview ? true : item.status === 'published'));
+}
+
+export async function fetchCatalogue(options = {}) {
+  const response = await fetch('/games.json', { cache: 'no-store' });
+  if (!response.ok) {
+    throw new Error(`Unable to load catalogue (HTTP ${response.status})`);
   }
-  const data = await res.json();
-  if (!Array.isArray(data)) {
-    throw new Error('Catalogue format must be an array');
-  }
-  return data.filter((g) => g.status === 'published' && validateGameRecord(g).valid);
+  const raw = await response.json();
+  return filterCatalogueGames(raw, options);
 }

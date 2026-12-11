@@ -1,4 +1,4 @@
-name: PJ Game Studio CI
+name: PJ Game Studio CI (Phase 1)
 
 on:
   push:
@@ -7,7 +7,7 @@ on:
     branches: [ main ]
 
 jobs:
-  build-and-verify:
+  verify-phase1:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -22,14 +22,14 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Validate game catalogue and security rules
-        run: npm run game:validate
+      - name: Run ESLint
+        run: npm run lint
 
-      - name: Build production portal
+      - name: Build production portal (excludes restricted games)
         run: npm run build
 
-      - name: Export eligible single-game packages
-        run: npm run game:export:all
+      - name: Validate game catalogue & production exclusion
+        run: npm run game:validate
 
-      - name: Run automated test suite
+      - name: Run Phase 1 test suite
         run: npm test

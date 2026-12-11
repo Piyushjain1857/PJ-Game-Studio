@@ -1,12 +1,12 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 
 export function useRouter() {
   const [pathname, setPathname] = useState(() => window.location.pathname || '/');
 
   useEffect(() => {
-    const onPop = () => setPathname(window.location.pathname || '/');
-    window.addEventListener('popstate', onPop);
-    return () => window.removeEventListener('popstate', onPop);
+    const onPopState = () => setPathname(window.location.pathname || '/');
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
   }, []);
 
   const navigate = useCallback((to) => {
@@ -14,7 +14,7 @@ export function useRouter() {
     if (target === window.location.pathname) return;
     window.history.pushState({}, '', target);
     setPathname(target);
-    window.scrollTo({ top: 0, behavior: 'auto' });
+    window.scrollTo(0, 0);
   }, []);
 
   return { pathname, navigate };

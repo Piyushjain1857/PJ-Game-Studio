@@ -32,7 +32,7 @@ function updateActivePlayerUI() {
 }
 
 function handleClick(e) {
-    const cell = e.target;
+    const cell = e.currentTarget || e.target;
     const index = cell.getAttribute("data-index");
 
     if (board[index] !== "" || !gameActive) return;
@@ -129,3 +129,10 @@ replayBtn.addEventListener("click", resetGame);
 
 // Initialize UI
 updateActivePlayerUI();
+
+if (window.PJShared && window.PJShared.SDK) {
+    window.PJShared.SDK.notifyParentReady('pj-tic-tac-toe');
+}
+if (window.PJShared && window.PJShared.Core) {
+    window.PJShared.Core.registerStopHandler(() => {});
+}

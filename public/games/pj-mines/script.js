@@ -308,9 +308,9 @@ document.addEventListener('DOMContentLoaded', () => {
   soundToggle.addEventListener('click', () => {
     SoundManager.muted = !SoundManager.muted;
     if (SoundManager.muted) {
-      soundIcon.className = 'bi bi-volume-mute-fill text-muted';
+      soundIcon.textContent = '🔇';
     } else {
-      soundIcon.className = 'bi bi-volume-up-fill';
+      soundIcon.textContent = '🔊';
       SoundManager.playClick();
     }
   });
@@ -615,9 +615,9 @@ function renderHistory() {
     
     const profitText = (bet.profit >= 0 ? '+' : '') + '$' + bet.profit.toFixed(2);
     const profitClass = bet.profit >= 0 ? 'text-success font-monospace fw-bold' : 'text-danger font-monospace fw-bold';
-    const statusBadge = bet.status === 'Win' 
-      ? '<span class="outcome-badge win"><i class="bi bi-check-circle-fill me-1"></i>Win</span>'
-      : '<span class="outcome-badge loss"><i class="bi bi-x-circle-fill me-1"></i>Loss</span>';
+    const statusBadge = bet.status === 'Win'
+      ? '<span class="outcome-badge win">✓ Win</span>'
+      : '<span class="outcome-badge loss">✕ Loss</span>';
       
     row.innerHTML = `
       <td class="text-muted font-monospace">${bet.time}</td>
@@ -629,5 +629,16 @@ function renderHistory() {
     `;
     
     historyLogEl.appendChild(row);
+  });
+}
+
+if (window.PJShared && window.PJShared.SDK) {
+  window.PJShared.SDK.notifyParentReady('pj-mines');
+}
+if (window.PJShared && window.PJShared.Core) {
+  window.PJShared.Core.registerStopHandler(() => {
+    if (SoundManager.ctx && SoundManager.ctx.state === 'running' && SoundManager.ctx.suspend) {
+      SoundManager.ctx.suspend().catch(() => {});
+    }
   });
 }

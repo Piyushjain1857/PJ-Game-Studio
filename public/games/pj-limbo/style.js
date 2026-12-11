@@ -41,10 +41,65 @@ const difficultySettings = {
   medium: { baseSpeedPct: 75, speedUpPerPoint: 6 },
   hard: { baseSpeedPct: 95, speedUpPerPoint: 9 }
 };
-let currentDifficulty = localStorage.getItem('limbo_difficulty') || 'easy';
+
+const limboStore =
+  window.PJShared && window.PJShared.Storage
+    ? window.PJShared.Storage.createStore({
+        slug: 'pj-limbo',
+        version: 1,
+        defaultState: () => ({
+          difficulty: 'easy',
+          muted: false,
+          highScores: { easy: 0, medium: 0, hard: 0 },
+          totalRuns: 0,
+          totalScore: 0
+        }),
+        sanitize: (raw) => {
+          const diffs = new Set(['easy', 'medium', 'hard']);
+          const hs = raw.highScores && typeof raw.highScores === 'object' ? raw.highScores : {};
+          return {
+            difficulty: diffs.has(raw.difficulty) ? raw.difficulty : 'easy',
+            muted: Boolean(raw.muted),
+            highScores: {
+              easy: Math.max(0, Number(hs.easy) || 0),
+              medium: Math.max(0, Number(hs.medium) || 0),
+              hard: Math.max(0, Number(hs.hard) || 0)
+            },
+            totalRuns: Math.max(0, Number(raw.totalRuns) || 0),
+            totalScore: Math.max(0, Number(raw.totalScore) || 0)
+          };
+        }
+      })
+    : null;
+
+if (limboStore) {
+  limboStore.migrateLegacyKey('limbo_difficulty', (_legacy, st) => {
+    try {
+      return {
+        difficulty: localStorage.getItem('limbo_difficulty') || st.difficulty,
+        muted: localStorage.getItem('limbo_muted') === 'true',
+        highScores: {
+          easy: parseInt(localStorage.getItem('limbo_highscore_easy') || '0', 10) || 0,
+          medium: parseInt(localStorage.getItem('limbo_highscore_medium') || '0', 10) || 0,
+          hard: parseInt(localStorage.getItem('limbo_highscore_hard') || '0', 10) || 0
+        },
+        totalRuns: parseInt(localStorage.getItem('limbo_total_runs') || '0', 10) || 0,
+        totalScore: parseInt(localStorage.getItem('limbo_total_score') || '0', 10) || 0
+      };
+    } catch (_e) {
+      return st;
+    }
+  });
+}
+
+let currentDifficulty = limboStore
+  ? limboStore.get().difficulty
+  : localStorage.getItem('limbo_difficulty') || 'easy';
 
 let audioCtx = null;
-let soundMuted = localStorage.getItem('limbo_muted') === 'true';
+let soundMuted = limboStore
+  ? limboStore.get().muted
+  : localStorage.getItem('limbo_muted') === 'true';
 
 let particles = [];
 let lastTime = 0;
@@ -233,9 +288,12 @@ function updateParticles() {
 }
 
 function loadStats() {
-  const highScore = localStorage.getItem(`limbo_highscore_${currentDifficulty}`) || 0;
-  const totalRuns = localStorage.getItem('limbo_total_runs') || 0;
-  const totalScore = localStorage.getItem('limbo_total_score') || 0;
+  const st = limboStore ? limboStore.get() : null;
+  const highScore = st
+    ? st.highScores[currentDifficulty] || 0
+    : localStorage.getItem(`limbo_highscore_${currentDifficulty}`) || 0;
+  const totalRuns = st ? st.totalRuns : localStorage.getItem('limbo_total_runs') || 0;
+  const totalScore = st ? st.totalScore : localStorage.getItem('limbo_total_score') || 0;
   const avgScore = totalRuns > 0 ? (totalScore / totalRuns).toFixed(1) : '0.0';
 
   statHighScore.textContent = highScore;
@@ -244,19 +302,32 @@ function loadStats() {
 }
 
 function saveStats(finalScoreVal) {
-  const currentHighScore = parseInt(localStorage.getItem(`limbo_highscore_${currentDifficulty}`) || 0);
+  if (limboStore) {
+    const st = limboStore.get();
+    const currentHighScore = st.highScores[currentDifficulty] || 0;
+    if (finalScoreVal > currentHighScore) {
+      st.highScores[currentDifficulty] = finalScoreVal;
+      const newHighscoreMsg = document.querySelector('.new-highscore-msg');
+      if (newHighscoreMsg) newHighscoreMsg.classList.remove('d-none');
+    }
+    st.totalRuns += 1;
+    st.totalScore += finalScoreVal;
+    limboStore.save();
+  } else {
+    const currentHighScore = parseInt(localStorage.getItem(`limbo_highscore_${currentDifficulty}`) || 0);
 
-  if (finalScoreVal > currentHighScore) {
-    localStorage.setItem(`limbo_highscore_${currentDifficulty}`, finalScoreVal);
-    const newHighscoreMsg = document.querySelector('.new-highscore-msg');
-    if (newHighscoreMsg) newHighscoreMsg.classList.remove('d-none');
+    if (finalScoreVal > currentHighScore) {
+      localStorage.setItem(`limbo_highscore_${currentDifficulty}`, finalScoreVal);
+      const newHighscoreMsg = document.querySelector('.new-highscore-msg');
+      if (newHighscoreMsg) newHighscoreMsg.classList.remove('d-none');
+    }
+
+    const totalRuns = parseInt(localStorage.getItem('limbo_total_runs') || 0) + 1;
+    const totalScore = parseInt(localStorage.getItem('limbo_total_score') || 0) + finalScoreVal;
+
+    localStorage.setItem('limbo_total_runs', totalRuns);
+    localStorage.setItem('limbo_total_score', totalScore);
   }
-
-  const totalRuns = parseInt(localStorage.getItem('limbo_total_runs') || 0) + 1;
-  const totalScore = parseInt(localStorage.getItem('limbo_total_score') || 0) + finalScoreVal;
-
-  localStorage.setItem('limbo_total_runs', totalRuns);
-  localStorage.setItem('limbo_total_score', totalScore);
 
   loadStats();
 }
@@ -399,13 +470,7 @@ function gameLoop(timestamp) {
 }
 
 function setupEventListeners() {
-  jumpBtn.addEventListener('click', (e) => {
-    e.preventDefault();
-    initAudioContext();
-    jump();
-  });
-
-  jumpBtn.addEventListener('touchstart', (e) => {
+  jumpBtn.addEventListener('pointerdown', (e) => {
     e.preventDefault();
     initAudioContext();
     jump();
@@ -427,7 +492,12 @@ function setupEventListeners() {
   soundToggleBtn.addEventListener('click', () => {
     initAudioContext();
     soundMuted = !soundMuted;
-    localStorage.setItem('limbo_muted', soundMuted);
+    if (limboStore) {
+      limboStore.get().muted = soundMuted;
+      limboStore.save();
+    } else {
+      localStorage.setItem('limbo_muted', soundMuted);
+    }
     updateSoundUI();
     playSound('click');
   });
@@ -441,7 +511,12 @@ function setupEventListeners() {
       activeBtn.classList.add('active');
 
       currentDifficulty = activeBtn.dataset.difficulty;
-      localStorage.setItem('limbo_difficulty', currentDifficulty);
+      if (limboStore) {
+        limboStore.get().difficulty = currentDifficulty;
+        limboStore.save();
+      } else {
+        localStorage.setItem('limbo_difficulty', currentDifficulty);
+      }
 
       playSound('click');
       restartGame();
@@ -450,6 +525,18 @@ function setupEventListeners() {
   });
 
   window.addEventListener('resize', resizeCanvas);
+
+  if (window.PJShared && window.PJShared.SDK) {
+    window.PJShared.SDK.notifyParentReady('pj-limbo');
+  }
+  if (window.PJShared && window.PJShared.Core) {
+    window.PJShared.Core.registerStopHandler(() => {
+      gameRunning = false;
+      if (audioCtx && audioCtx.state === 'running' && audioCtx.suspend) {
+        audioCtx.suspend().catch(() => {});
+      }
+    });
+  }
 }
 
 function init() {
@@ -474,4 +561,8 @@ function init() {
   });
 }
 
-window.addEventListener('load', init);
+if (document.readyState === 'loading') {
+  window.addEventListener('DOMContentLoaded', init);
+} else {
+  init();
+}

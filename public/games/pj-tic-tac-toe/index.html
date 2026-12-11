@@ -4,11 +4,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Professional Tic Tac Toe</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <title>Tic Tac Toe | PJ Game Studio</title>
   <link rel="stylesheet" href="./style.css">
+  <script defer src="../../shared/core/runtime.js"></script>
+  <script defer src="../../shared/sdk/platform.js"></script>
+  <script defer src="./style.js"></script>
 </head>
 
 <body>
@@ -29,20 +29,20 @@
       </div>
     </div>
 
-    <div class="board" id="board">
-      <div class="cell" data-index="0"></div>
-      <div class="cell" data-index="1"></div>
-      <div class="cell" data-index="2"></div>
-      <div class="cell" data-index="3"></div>
-      <div class="cell" data-index="4"></div>
-      <div class="cell" data-index="5"></div>
-      <div class="cell" data-index="6"></div>
-      <div class="cell" data-index="7"></div>
-      <div class="cell" data-index="8"></div>
+    <div class="board" id="board" role="grid" aria-label="Tic Tac Toe board">
+      <button type="button" class="cell" data-index="0" aria-label="Row 1 column 1"></button>
+      <button type="button" class="cell" data-index="1" aria-label="Row 1 column 2"></button>
+      <button type="button" class="cell" data-index="2" aria-label="Row 1 column 3"></button>
+      <button type="button" class="cell" data-index="3" aria-label="Row 2 column 1"></button>
+      <button type="button" class="cell" data-index="4" aria-label="Row 2 column 2"></button>
+      <button type="button" class="cell" data-index="5" aria-label="Row 2 column 3"></button>
+      <button type="button" class="cell" data-index="6" aria-label="Row 3 column 1"></button>
+      <button type="button" class="cell" data-index="7" aria-label="Row 3 column 2"></button>
+      <button type="button" class="cell" data-index="8" aria-label="Row 3 column 3"></button>
     </div>
 
     <div class="game-footer">
-      <div class="message" id="message">Player X's Turn</div>
+      <div class="message" id="message" role="status" aria-live="polite">Player X's Turn</div>
     </div>
   </div>
 
@@ -51,11 +51,10 @@
     <div class="modal-content">
       <h2 class="modal-title" id="modalTitle">Player X Wins! 🎉</h2>
       <p class="modal-subtitle" id="modalSubtitle">Great job, you outsmarted your opponent!</p>
-      <button class="btn" id="replayBtn">Play Again</button>
+      <button type="button" class="btn" id="replayBtn">Play Again</button>
     </div>
   </div>
 
-  <script src="./style.js"></script>
 </body>
 
 </html>

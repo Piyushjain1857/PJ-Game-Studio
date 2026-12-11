@@ -1,68 +1,58 @@
 # PJ Game Studio — Play. Enjoy. Repeat.
 
+**Phase:** Phase 1 — Foundation & Existing Game Migration  
+**Repository:** `PJ-Game-Studio`  
 **Developer:** Piyush Jain (`@Piyushjain1857`)  
-**Repository:** `Piyushjain1857/PJ-Game-Studio`  
-**Platform:** Free online browser gaming portal & multi-game HTML5 monorepo  
+**Stack:** React.js + Vite (ES6+, Plain CSS) for the platform website; HTML5, CSS3, Vanilla JS, Canvas & Web Audio for individual games.
 
 ---
 
-## Overview
+## Project Structure
 
-**PJ Game Studio** is a scalable, mobile-first browser gaming platform powered by **React.js + Vite** for the dynamic web portal and pure **HTML5, CSS3, Vanilla JavaScript, HTML5 Canvas, and Web Audio API** for all individual games—with zero gambling mechanics, zero backend dependencies, and automated single-game portal exports.
-
-### Included Published Games (6)
-1. **PJ Color Rush** (`pj-color-rush`) — Neon color-matching arcade with 10 obstacles, Prism Shift, Perfect Passes, x5 combos, 24 skins, and retention systems.
-2. **PJ Chicken Roads** (`pj-chicken-roads`) — Real-time moving traffic road-crossing arcade with collectible stars, 5 heroes, 4 environments, and Daily Challenges.
-3. **PJ Limbo** (`pj-limbo`) — Skill-based jump/duck timing reflex game with moving laser gates, Precision Timing zones, x5 combos, and unlockable visual themes.
-4. **PJ Mines** (`pj-mines`) — Minesweeper-inspired logic puzzle with guaranteed safe first moves, Easy/Medium/Hard boards, Daily Puzzles, flagging, and chord reveals.
-5. **PJ Tic Tac Toe** (`pj-tic-tac-toe`) — Classic 3×3 + 4×4/5×5 grid strategy vs Minimax Hard AI or Local 2P, Tournament mode, Undo, and unlockable themes.
-6. **PJ Rock Paper Scissors** (`pj-rock-paper-scissors`) — Best-of-3/5/7, Local 2P, 3-stage Neon Cup Tournament, streaks, history, and 8 achievements.
+- `public/assets/{branding,icons,thumbnails}/` — Original SVG logo, studio mark, and temporary SVG game thumbnails
+- `public/favicon.svg` — Studio SVG favicon
+- `public/games/<slug>/` — Six self-contained HTML5 game packages (independently playable without React)
+- `public/games.json` — Single-source centralized catalogue
+- `src/` — Minimal React + Vite portal (`App.jsx`, `HomePage.jsx`, `GamePage.jsx`, `InfoPages.jsx`, `catalogueService.js`, design tokens)
+- `shared/` — Reusable cross-game modules (`core/`, `audio/`, `storage/`, `monetization/`, `sdk/`) synced to `public/shared/`
+- `scripts/` — `sync-shared.mjs` and `game-validate.mjs`
+- `tests/` — Automated Phase 1 verification suite (`tests/phase1.test.mjs`)
+- `docs/` — Phase 1 architecture, catalogue, import audit, licensing, roadmap, and test report
 
 ---
 
-## Quick Start Commands
+## Development & Validation Commands
 
 ```bash
 # Install dependencies
 npm install
 
-# Run local development server (syncs shared runtime + launches Vite)
+# Run development server (shows Published games + Dev Preview for Restricted/Draft games)
 npm run dev
 
-# Validate catalogue, paths, security & syntax
+# Run ESLint across src/, shared/, scripts/, and tests/
+npm run lint
+
+# Validate games.json, assets, relative paths, JS syntax & dist/ exclusion
 npm run game:validate
 
-# Build production portal into dist/
+# Build static production site into dist/ (automatically excludes restricted/unpublished games)
 npm run build
 
-# Preview production portal locally
+# Preview production dist/ build locally
 npm run preview
 
-# Run full automated test suite
+# Run automated Phase 1 test suite
 npm test
-```
-
-## Game Creation & Portal Export Commands
-
-```bash
-# Create a new starter draft game safely
-npm run game:create -- --name "PJ Snake" --category "Arcade"
-
-# Export an individual game for a specific platform
-npm run game:export -- --id pj-color-rush --platform crazygames
-npm run game:export -- --id pj-mines --platform standalone
-
-# Export all eligible games & platforms
-npm run game:export:all
 ```
 
 ---
 
 ## Documentation Index
-- [ARCHITECTURE.md](./ARCHITECTURE.md) — Monorepo design, shared runtime & catalogue architecture
-- [MONETIZATION.md](./MONETIZATION.md) — SDK adapters, pacing rules & pending portal approvals
-- [PUBLISHING.md](./PUBLISHING.md) — Cloudflare Pages, GitHub setup & portal submission checklists
-- [PRIVACY.md](./PRIVACY.md) — Zero personal data policy & LocalStorage disclosure
-- [LICENSES.md](./LICENSES.md) — Asset licensing & imported repository attributions
-- [TEST_REPORT.md](./TEST_REPORT.md) — Executed automated tests vs manual verification matrix
-- [docs/IMPORTED_REPOSITORIES.md](./docs/IMPORTED_REPOSITORIES.md) — Exact GitHub source URLs & imported commit SHAs
+
+- [docs/ARCHITECTURE.md](./docs/ARCHITECTURE.md) — Monorepo layout, Vite production filter & isolation contract
+- [docs/GAME_CATALOGUE.md](./docs/GAME_CATALOGUE.md) — Status lifecycle, schema & restricted-game rules
+- [docs/IMPORT_REPORT.md](./docs/IMPORT_REPORT.md) — GitHub import audit, commit SHAs, bugs fixed & gambling findings
+- [docs/LICENSES.md](./docs/LICENSES.md) — Asset licensing, removed CDNs & repository attributions
+- [docs/ROADMAP.md](./docs/ROADMAP.md) — Deferred scope and Phase 2 / Phase 3 milestones
+- [docs/PHASE_1_REPORT.md](./docs/PHASE_1_REPORT.md) — Phase 1 verification log and manual test checklist

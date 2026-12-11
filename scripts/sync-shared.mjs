@@ -10,3 +10,4 @@ const DST = path.join(ROOT, 'public', 'shared');
 fs.rmSync(DST, { recursive: true, force: true });
 fs.cpSync(SRC, DST, { recursive: true });
 console.log('Synced shared/ -> public/shared/');
+

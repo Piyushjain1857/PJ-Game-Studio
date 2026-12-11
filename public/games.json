@@ -1,209 +1,106 @@
 [
   {
     "id": "pj-color-rush",
-    "title": "PJ Color Rush",
     "slug": "pj-color-rush",
+    "title": "PJ Color Rush",
     "category": "Arcade",
-    "shortDescription": "Bounce through 10 neon obstacle patterns, trigger Prism Shift combos, and unlock 24 skins.",
-    "description": "An endless neon reflex arcade game featuring 10 physically verified geometric obstacle patterns, Perfect Pass precision bonuses, up to x5 Combo Multipliers, the Prism Shift tactical swap mechanic, colorblind accessibility symbols, a 3-step interactive tutorial, 7-day rewards, daily/weekly missions, and 24 unlockable ball skins.",
-    "thumbnail": "/assets/thumb-pj-color-rush.png",
-    "entryPath": "/games/pj-color-rush/index.html",
+    "description": "An endless color-matching reflex arcade game with 10 obstacle patterns, combos, Prism Shift, daily missions, and 24 unlockable skins.",
+    "entry": "games/pj-color-rush/index.html",
+    "thumbnail": "assets/thumbnails/pj-color-rush.svg",
     "version": "2.0.0",
     "status": "published",
     "featured": true,
-    "isNew": false,
-    "releaseDate": "2026-12-11",
-    "supportedDevices": ["Desktop", "Mobile", "Tablet"],
-    "controls": [
-      "Tap / Left Click / Space / Up Arrow: Jump",
-      "SHIFT Orb / Shift / E / Right-Click: Prism Shift",
-      "P / Esc: Pause",
-      "R: Instant Restart"
-    ],
-    "instructions": [
-      "Tap or press Space to bounce your orb upward through rotating and moving obstacles.",
-      "Only pass through segments matching your ball's active color and symbol.",
-      "Thread the middle of a matching segment for a Perfect Pass to gain Prism Shift charges and raise your combo multiplier up to x5.",
-      "Collect virtual coins to unlock 24 distinct ball skins in the Skin Store."
-    ],
-    "sourceRepository": "https://github.com/Piyushjain1857/PJ-Game-Studio (workspace)",
-    "importedCommitSha": "workspace-original",
-    "monetization": {
-      "freeToPlay": true,
-      "hasMidgame": true,
-      "hasRewarded": true,
-      "supportedPlatforms": ["standalone", "portal", "crazygames", "gamedistribution", "gamemonetize"]
-    }
-  },
-  {
-    "id": "pj-chicken-roads",
-    "title": "PJ Chicken Roads",
-    "slug": "pj-chicken-roads",
-    "category": "Arcade",
-    "shortDescription": "Hop across live moving traffic lanes, collect stars, and unlock 5 cute arcade heroes.",
-    "description": "A pure skill-based endless highway crossing arcade game. Time your hops across moving cars, vans, and trucks across four vibrant environments, collect golden stars to unlock five heroes, and complete daily lane challenges.",
-    "thumbnail": "/assets/thumb-pj-chicken-roads.png",
-    "entryPath": "/games/pj-chicken-roads/index.html",
-    "version": "2.0.0",
-    "status": "published",
-    "featured": true,
-    "isNew": true,
-    "releaseDate": "2026-12-11",
-    "supportedDevices": ["Desktop", "Mobile", "Tablet"],
-    "controls": [
-      "Arrow Keys / WASD / Space: Hop",
-      "Swipe or On-Screen D-Pad: Mobile Movement",
-      "P / Esc: Pause",
-      "R: Restart"
-    ],
-    "instructions": [
-      "Watch vehicle speeds and gaps before hopping forward onto traffic lanes.",
-      "Collect golden stars on the highway to unlock Sunny Chick, Robo Chick, Ninja Duck, Turbo Penguin, and Cosmic Owl.",
-      "Switch environments anytime and beat the Daily Road Challenge for bonus stars."
-    ],
-    "sourceRepository": "https://github.com/Piyushjain1857/Chicken_Roads",
-    "importedCommitSha": "251c78b9c0a4342bf770af9531b26e882b93a8ae",
-    "monetization": {
-      "freeToPlay": true,
-      "hasMidgame": true,
-      "hasRewarded": false,
-      "supportedPlatforms": ["standalone", "portal", "crazygames", "gamedistribution", "gamemonetize"]
-    }
-  },
-  {
-    "id": "pj-limbo",
-    "title": "PJ Limbo",
-    "slug": "pj-limbo",
-    "category": "Reflex",
-    "shortDescription": "Jump low barriers, slide under laser limbo gates, and nail precision timing windows.",
-    "description": "A fast-paced neon timing and reflex runner. Vault over ground gates, duck beneath high laser emitters, dodge oscillating moving targets, and trigger actions inside the glowing Timing Zone to chain Perfect Combos and unlock visual themes.",
-    "thumbnail": "/assets/thumb-pj-limbo.png",
-    "entryPath": "/games/pj-limbo/index.html",
-    "version": "2.0.0",
-    "status": "published",
-    "featured": true,
-    "isNew": true,
-    "releaseDate": "2026-12-11",
-    "supportedDevices": ["Desktop", "Mobile", "Tablet"],
-    "controls": [
-      "Space / Up Arrow / W / Jump Pad: Jump",
-      "Down Arrow / S / Duck Pad / Swipe Down: Duck & Slide",
-      "P / Esc: Pause",
-      "R: Instant Reboot"
-    ],
-    "instructions": [
-      "Jump over low red barriers and oscillating yellow moving gates.",
-      "Duck beneath overhead purple laser beams (or slam down fast mid-air).",
-      "Trigger your jump or duck inside the dashed yellow Timing Zone ahead of you to score Perfect Combos up to x5!"
-    ],
-    "sourceRepository": "https://github.com/Piyushjain1857/Limbo",
-    "importedCommitSha": "f580889ea9f8d1dae5323ea5154812f882293dbb",
-    "monetization": {
-      "freeToPlay": true,
-      "hasMidgame": true,
-      "hasRewarded": false,
-      "supportedPlatforms": ["standalone", "portal", "crazygames", "gamedistribution", "gamemonetize"]
-    }
-  },
-  {
-    "id": "pj-mines",
-    "title": "PJ Mines",
-    "slug": "pj-mines",
-    "category": "Puzzle",
-    "shortDescription": "Deduce hidden mines using number clues, guaranteed safe first moves, and Daily Puzzles.",
-    "description": "An original Minesweeper-inspired logic puzzle featuring guaranteed safe opening cascades, Easy (8x8), Medium (10x10), and Hard (14x14) boards, deterministic Daily Puzzles, chord reveals, touch flag mode, and best clear-time tracking.",
-    "thumbnail": "/assets/thumb-pj-mines.png",
-    "entryPath": "/games/pj-mines/index.html",
-    "version": "2.0.0",
-    "status": "published",
-    "featured": false,
-    "isNew": true,
-    "releaseDate": "2026-12-11",
-    "supportedDevices": ["Desktop", "Mobile", "Tablet"],
-    "controls": [
-      "Left-Click / Tap: Reveal Tile (or Chord on revealed number)",
-      "Right-Click / F / Flag Toggle / Long-Press: Place Flag",
-      "R: New Puzzle"
-    ],
-    "instructions": [
-      "Your very first click is always 100% safe and opens a clear starting pocket.",
-      "Numbers tell you exactly how many mines touch the 8 neighboring squares.",
-      "Place flags on suspected mines and click a satisfied number tile to chord-reveal adjacent safe squares."
-    ],
-    "sourceRepository": "https://github.com/Piyushjain1857/Mines",
-    "importedCommitSha": "a42808831e697539fdd0b6fff404dd76a7ee1e0f",
-    "monetization": {
-      "freeToPlay": true,
-      "hasMidgame": true,
-      "hasRewarded": false,
-      "supportedPlatforms": ["standalone", "portal", "crazygames", "gamedistribution", "gamemonetize"]
-    }
-  },
-  {
-    "id": "pj-tic-tac-toe",
-    "title": "PJ Tic Tac Toe",
-    "slug": "pj-tic-tac-toe",
-    "category": "Strategy",
-    "shortDescription": "Challenge Minimax Hard AI or play Local 2P across 3x3, 4x4, and 5x5 boards with themes.",
-    "description": "A sleek strategy upgrade of the classic grid duel featuring an unbeatable Minimax AI on 3x3, tactical alpha-beta AI on 4x4 and 5x5 boards, Local 2-Player mode, 3-round Championship Tournaments, Undo moves, animated winning lines, and 4 unlockable board themes.",
-    "thumbnail": "/assets/thumb-pj-tic-tac-toe.png",
-    "entryPath": "/games/pj-tic-tac-toe/index.html",
-    "version": "2.0.0",
-    "status": "published",
-    "featured": false,
-    "isNew": false,
-    "releaseDate": "2026-12-11",
-    "supportedDevices": ["Desktop", "Mobile", "Tablet"],
-    "controls": [
-      "Click / Tap any empty cell to place X or O",
-      "Tab + Enter / Space: Keyboard accessibility"
-    ],
-    "instructions": [
-      "Choose VS AI (Easy, Medium, or Hard Minimax), Local 2P, or 3-Round Tournament mode.",
-      "Connect 3 in a row on classic 3x3 boards, or connect 4 in a row on 4x4 and 5x5 boards.",
-      "Win matches against the AI to unlock Solar Flare, Crimson Neon, and Emerald Matrix board themes."
-    ],
-    "sourceRepository": "https://github.com/Piyushjain1857/Tic_Tac_Toe-Game",
-    "importedCommitSha": "54cfc342133b82c14a752dd6886bbad718f336dc",
-    "monetization": {
-      "freeToPlay": true,
-      "hasMidgame": true,
-      "hasRewarded": false,
-      "supportedPlatforms": ["standalone", "portal", "crazygames", "gamedistribution", "gamemonetize"]
-    }
+    "mobileSupported": true,
+    "desktopSupported": true,
+    "monetizationEnabled": false,
+    "sourceRepository": null,
+    "sourceCommit": null
   },
   {
     "id": "pj-rock-paper-scissors",
-    "title": "PJ Rock Paper Scissors",
     "slug": "pj-rock-paper-scissors",
+    "title": "PJ Rock Paper Scissors",
     "category": "Classic",
-    "shortDescription": "Duel AI or Local 2P in Bo3/Bo5/Bo7 series and the 3-stage Neon Cup Tournament.",
-    "description": "A neon-styled Rock Paper Scissors arena supporting endless play, Best-of-3/5/7 matches, privacy-locked Local 2-Player duels, a 3-stage Neon Cup Tournament, animated fist shake reveals, persistent win streaks, match history, and 8 unlockable achievements.",
-    "thumbnail": "/assets/thumb-pj-rock-paper-scissors.png",
-    "entryPath": "/games/pj-rock-paper-scissors/index.html",
-    "version": "2.0.0",
+    "description": "Classic Rock Paper Scissors duel against the computer with live score tracking and animated neon icons.",
+    "entry": "games/pj-rock-paper-scissors/index.html",
+    "thumbnail": "assets/thumbnails/pj-rock-paper-scissors.svg",
+    "version": "1.0.0",
+    "status": "published",
+    "featured": true,
+    "mobileSupported": true,
+    "desktopSupported": true,
+    "monetizationEnabled": false,
+    "sourceRepository": "https://github.com/Piyushjain1857/Rock_Paper_Scisers",
+    "sourceCommit": "938141da4ac276d07cbe940e342b1abea9fa54a1"
+  },
+  {
+    "id": "pj-tic-tac-toe",
+    "slug": "pj-tic-tac-toe",
+    "title": "PJ Tic Tac Toe",
+    "category": "Strategy",
+    "description": "Two-player local Tic Tac Toe game featuring active turn tracking, win highlights, and instant replay.",
+    "entry": "games/pj-tic-tac-toe/index.html",
+    "thumbnail": "assets/thumbnails/pj-tic-tac-toe.svg",
+    "version": "1.0.0",
+    "status": "published",
+    "featured": true,
+    "mobileSupported": true,
+    "desktopSupported": true,
+    "monetizationEnabled": false,
+    "sourceRepository": "https://github.com/Piyushjain1857/Tic_Tac_Toe-Game",
+    "sourceCommit": "54cfc342133b82c14a752dd6886bbad718f336dc"
+  },
+  {
+    "id": "pj-limbo",
+    "slug": "pj-limbo",
+    "title": "PJ Limbo",
+    "category": "Reflex",
+    "description": "Skill-based firewall obstacle jumper with Easy, Medium, and Hard speed tiers, particle trails, and saved stats.",
+    "entry": "games/pj-limbo/index.html",
+    "thumbnail": "assets/thumbnails/pj-limbo.svg",
+    "version": "1.0.0",
     "status": "published",
     "featured": false,
-    "isNew": false,
-    "releaseDate": "2026-12-11",
-    "supportedDevices": ["Desktop", "Mobile", "Tablet"],
-    "controls": [
-      "Click / Tap Rock, Paper, or Scissors",
-      "Keys 1 / R (Rock), 2 / P (Paper), 3 / S (Scissors)",
-      "Key N: New Match"
-    ],
-    "instructions": [
-      "Select VS Computer, Local 2P pass-and-play, or 3-Stage Neon Cup Tournament.",
-      "Pick Best-of-3, Best-of-5, Best-of-7, or Endless format.",
-      "Build win streaks and unlock all 8 duel achievements saved locally."
-    ],
-    "sourceRepository": "https://github.com/Piyushjain1857/Rock_Paper_Scisers",
-    "importedCommitSha": "938141da4ac276d07cbe940e342b1abea9fa54a1",
-    "monetization": {
-      "freeToPlay": true,
-      "hasMidgame": true,
-      "hasRewarded": false,
-      "supportedPlatforms": ["standalone", "portal", "crazygames", "gamedistribution", "gamemonetize"]
-    }
+    "mobileSupported": true,
+    "desktopSupported": true,
+    "monetizationEnabled": false,
+    "sourceRepository": "https://github.com/Piyushjain1857/Limbo",
+    "sourceCommit": "f580889ea9f8d1dae5323ea5154812f882293dbb"
+  },
+  {
+    "id": "pj-chicken-roads",
+    "slug": "pj-chicken-roads",
+    "title": "PJ Chicken Roads",
+    "category": "Arcade",
+    "description": "Imported original Chicken Road source preserved for Phase 2 skill-based traffic-crossing conversion. Restricted in Phase 1 due to simulated wagering/multiplier mechanics.",
+    "entry": "games/pj-chicken-roads/index.html",
+    "thumbnail": "assets/thumbnails/pj-chicken-roads.svg",
+    "version": "1.0.0",
+    "status": "restricted",
+    "featured": false,
+    "mobileSupported": true,
+    "desktopSupported": true,
+    "monetizationEnabled": false,
+    "sourceRepository": "https://github.com/Piyushjain1857/Chicken_Roads",
+    "sourceCommit": "251c78b9c0a4342bf770af9531b26e882b93a8ae",
+    "restrictionReason": "Contains simulated balance ($1,000), bet sizing, payout multipliers, and Cash Out mechanics. Excluded from public catalogue and production build until Phase 2 skill conversion."
+  },
+  {
+    "id": "pj-mines",
+    "slug": "pj-mines",
+    "title": "PJ Mines",
+    "category": "Puzzle",
+    "description": "Imported original Mines source preserved for Phase 2 Minesweeper-style puzzle conversion. Restricted in Phase 1 due to simulated crypto-casino betting mechanics.",
+    "entry": "games/pj-mines/index.html",
+    "thumbnail": "assets/thumbnails/pj-mines.svg",
+    "version": "1.0.0",
+    "status": "restricted",
+    "featured": false,
+    "mobileSupported": true,
+    "desktopSupported": true,
+    "monetizationEnabled": false,
+    "sourceRepository": "https://github.com/Piyushjain1857/Mines",
+    "sourceCommit": "a42808831e697539fdd0b6fff404dd76a7ee1e0f",
+    "restrictionReason": "Contains simulated balance, Stake/Bet Amount, payout multipliers, and Cash Out button. Excluded from public catalogue and production build until Phase 2 logic conversion."
   }
 ]

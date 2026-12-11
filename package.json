@@ -3,18 +3,15 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "PJ Game Studio — Free online browser gaming platform featuring 6 original & upgraded HTML5 games.",
-  "author": "Piyush Jain (PJ Game Studio)",
-  "license": "SEE LICENSE IN LICENSES.md",
+  "description": "PJ Game Studio — Phase 1 static multi-game web platform & HTML5 game migration workspace.",
+  "author": "Piyush Jain (@Piyushjain1857)",
   "scripts": {
     "dev": "node scripts/sync-shared.mjs && vite",
     "build": "node scripts/sync-shared.mjs && vite build",
     "preview": "node scripts/sync-shared.mjs && vite preview",
-    "game:create": "node scripts/game-create.mjs",
-    "game:export": "node scripts/game-export.mjs",
-    "game:export:all": "node scripts/game-export.mjs --all",
-    "game:validate": "node scripts/game-validate.mjs",
-    "test": "node scripts/test_all.mjs"
+    "lint": "eslint .",
+    "game:validate": "node scripts/sync-shared.mjs && node scripts/game-validate.mjs",
+    "test": "node tests/phase1.test.mjs"
   },
   "dependencies": {
     "react": "^19.0.0",
@@ -23,8 +20,8 @@
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "@vitejs/plugin-react": "^4.3.4",
-    "eslint": "^10.16.0",
-    "globals": "^17.15.0",
+    "eslint": "^10.0.3",
+    "globals": "^27.5.1",
     "vite": "^6.2.0"
   }
 }

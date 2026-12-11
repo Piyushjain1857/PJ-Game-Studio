@@ -1145,4 +1145,15 @@ function bindEvents() {
     
     // Window Resize listener to realign chicken position perfectly
     window.addEventListener('resize', resetChickenPosition);
+
+    if (window.PJShared && window.PJShared.SDK) {
+        window.PJShared.SDK.notifyParentReady('pj-chicken-roads');
+    }
+    if (window.PJShared && window.PJShared.Core) {
+        window.PJShared.Core.registerStopHandler(() => {
+            if (AudioEngine.ctx && AudioEngine.ctx.state === 'running' && AudioEngine.ctx.suspend) {
+                AudioEngine.ctx.suspend().catch(() => {});
+            }
+        });
+    }
 }
