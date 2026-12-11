@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="PJ Rock Paper Scissors Thumbnail">
+  <rect width="640" height="360" fill="#0b1122" />
+  <rect x="120" y="90" width="110" height="110" rx="22" fill="#131c36" stroke="#38bdf8" stroke-width="3" />
+  <rect x="265" y="90" width="110" height="110" rx="22" fill="#131c36" stroke="#8b5cf6" stroke-width="3" />
+  <rect x="410" y="90" width="110" height="110" rx="22" fill="#131c36" stroke="#ff2d95" stroke-width="3" />
+  <text x="175" y="160" text-anchor="middle" font-size="46">🪨</text>
+  <text x="320" y="160" text-anchor="middle" font-size="46">📄</text>
+  <text x="465" y="160" text-anchor="middle" font-size="46">✂️</text>
+  <text x="320" y="315" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="800" font-size="24" fill="#f8fafc" letter-spacing="1.2">PJ ROCK PAPER SCISSORS</text>
+</svg>

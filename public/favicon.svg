@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="PJ Game Studio Icon">
+  <defs>
+    <linearGradient id="pjGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00e5ff" />
+      <stop offset="50%" stop-color="#7c3aed" />
+      <stop offset="100%" stop-color="#ff2d95" />
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="56" height="56" rx="14" fill="#0b0f1c" stroke="url(#pjGrad)" stroke-width="3" />
+  <circle cx="32" cy="32" r="20" fill="none" stroke="url(#pjGrad)" stroke-width="2.5" stroke-dasharray="22 8" />
+  <text x="32" y="38" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-weight="800" font-size="21" fill="#ffffff">PJ</text>
+</svg>
