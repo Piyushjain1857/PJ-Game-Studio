@@ -208,7 +208,7 @@ SNAKE.Snake =
       if (!config || !config.playingBoard) {
         return;
       }
-      if (localStorage[HIGH_SCORE_KEY] === undefined)
+      if (localStorage.getItem(HIGH_SCORE_KEY) === null)
         localStorage.setItem(HIGH_SCORE_KEY, 0);
 
       // ----- private variables -----
@@ -314,7 +314,7 @@ SNAKE.Snake =
       }
       
       function recordScore(onDone) {
-        const highScore = localStorage[HIGH_SCORE_KEY];
+        const highScore = Number(localStorage.getItem(HIGH_SCORE_KEY) || 0);
         if (me.snakeLength > highScore) {
           localStorage.setItem(HIGH_SCORE_KEY, me.snakeLength);
           SNAKE.showAlert(
@@ -924,7 +924,7 @@ SNAKE.Board =
         elmHighscorePanel.style.paddingRight = "0px";
         elmHighscorePanel.style.textAlign = "right";
         elmHighscorePanel.innerHTML =
-          "Highscore: " + (localStorage[HIGH_SCORE_KEY] || 0);
+          "Highscore: " + (localStorage.getItem(HIGH_SCORE_KEY) || 0);
 
         // stacked links shown under the highscore in the compact
         // (mobile/on-screen-controls) layout; replaces the about panel
@@ -1515,7 +1515,7 @@ SNAKE.Board =
       me.foodEaten = function () {
         config.onLengthUpdate(mySnake.snakeLength);
         elmLengthPanel.innerHTML = "Length: " + mySnake.snakeLength;
-        if (mySnake.snakeLength > localStorage[HIGH_SCORE_KEY]) {
+        if (mySnake.snakeLength > Number(localStorage.getItem(HIGH_SCORE_KEY) || 0)) {
           elmHighscorePanel.innerHTML = "Highscore: " + mySnake.snakeLength;
         }
         if (!myFood.randomlyPlaceFood()) {

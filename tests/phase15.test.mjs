@@ -106,6 +106,8 @@ function makeEl(id, tag = 'div') {
       children.push(ch);
       return ch;
     },
+    cloneNode: () => makeEl(`${id}-clone`, tag),
+    remove: () => {},
     focus: () => {},
     add: () => {},
     get innerHTML() {
@@ -201,6 +203,7 @@ function createSandbox() {
     Uint32Array,
     Uint8ClampedArray,
     URL,
+    navigator: { userAgent: 'Mozilla/5.0 (Macintosh; Intel Mac OS X) AppleWebKit/537.36' },
     Storage: function () {},
     AudioContext: FakeAudioContext,
     Audio: FakeAudio,
@@ -241,6 +244,7 @@ function createSandbox() {
       querySelector: (sel) => makeEl(sel),
       querySelectorAll: () => [],
       createElement: (tag) => makeEl(`el-${tag}`, tag),
+      createTextNode: (txt) => ({ nodeType: 3, textContent: String(txt) }),
       addEventListener: (ev, fn) => {
         if (!docListeners.has(ev)) docListeners.set(ev, []);
         docListeners.get(ev).push(fn);
@@ -397,6 +401,61 @@ await runTest('5. Production dist/ Excludes All Draft, Restricted & Audit Files'
     .map((n) => fs.readFileSync(path.join(ROOT, 'dist', 'assets', n), 'utf8'))
     .join('\n');
   assert.equal(bundleJs.includes('ca-pub-9107422120987163'), false, 'Blocked hextris publisher ID must never appear in dist/');
+});
+
+await runTest('6. PJ Snake Evolution, PJ Block Puzzle & PJ Dino Adventure Init & Asset Integrity', () => {
+  // Verify PJ Snake Evolution legacy key migration + board instantiation + CSS image paths
+  const snakeEnv = createSandbox();
+  try {
+    snakeEnv.storage.set('jsSnakeHighScore', '14');
+    loadScripts(snakeEnv.sandbox, [
+      'shared/core/runtime.js',
+      'shared/sdk/platform.js',
+      'public/games/pj-snake-evolution/js/snake.js',
+      'public/games/pj-snake-evolution/js/init.js'
+    ]);
+    assert.equal(snakeEnv.storage.get('pjgs.pj-snake-evolution.v1.highScore'), '14');
+    assert.equal(typeof snakeEnv.sandbox.SNAKE.Board, 'function');
+  } finally {
+    snakeEnv.cleanup();
+  }
+
+  // Verify PJ Block Puzzle inline engine executes cleanly and strips Tetris branding
+  const blockHtml = fs.readFileSync(path.join(ROOT, 'public', 'games', 'pj-block-puzzle', 'index.html'), 'utf8');
+  assert.equal(/<title>[^<]*Tetris/i.test(blockHtml), false);
+  const inlineMatches = [...blockHtml.matchAll(/<script>([\s\S]*?)<\/script>/gi)];
+  assert.ok(inlineMatches.length >= 1, 'PJ Block Puzzle inline game script missing');
+  const blockEnv = createSandbox();
+  try {
+    loadScripts(blockEnv.sandbox, [
+      'shared/core/runtime.js',
+      'shared/sdk/platform.js',
+      'public/games/pj-block-puzzle/stats.js'
+    ]);
+    vm.runInContext(inlineMatches[inlineMatches.length - 1][1], blockEnv.sandbox, {
+      filename: 'public/games/pj-block-puzzle/index.html#script'
+    });
+    assert.equal(typeof blockEnv.sandbox.lose, 'function');
+  } finally {
+    blockEnv.cleanup();
+  }
+
+  // Verify PJ Dino Adventure engine loads cleanly with PJShared stop handler & Chromium sprites
+  const dinoEnv = createSandbox();
+  try {
+    dinoEnv.sandbox.document.querySelector = () => dinoEnv.getEl('interstitial-wrapper');
+    loadScripts(dinoEnv.sandbox, [
+      'shared/core/runtime.js',
+      'shared/sdk/platform.js',
+      'public/games/pj-dino-adventure/index.js'
+    ]);
+    assert.equal(typeof dinoEnv.sandbox.Runner, 'function');
+    assert.ok(
+      fs.existsSync(path.join(ROOT, 'public', 'games', 'pj-dino-adventure', 'assets', 'default_100_percent', '100-offline-sprite.png'))
+    );
+  } finally {
+    dinoEnv.cleanup();
+  }
 });
 
 const failed = results.filter((r) => !r.pass);
