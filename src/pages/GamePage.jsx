@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { isEligibleForPublic } from '../services/catalogueService.js';
 import { supportsFullscreen, toggleFullscreen } from '../utils/fullscreen.js';
 
 export default function GamePage({ games, slug, onNavigate, isDev }) {
@@ -59,11 +60,11 @@ export default function GamePage({ games, slug, onNavigate, isDev }) {
     await toggleFullscreen(arenaRef.current);
   }
 
-  if (!game || (!isDev && game.status !== 'published')) {
+  if (!game || (!isDev && !isEligibleForPublic(game))) {
     return (
       <section className="status-panel" aria-label="Game Not Available">
         <h1>Game Not Available</h1>
-        <p>The requested game does not exist or is not published for public play.</p>
+        <p>The requested game does not exist or is not cleared for public play.</p>
         <button type="button" className="btn btn-primary" onClick={() => onNavigate('/')}>
           Back to Home
         </button>
@@ -79,6 +80,11 @@ export default function GamePage({ games, slug, onNavigate, isDev }) {
           <p style={{ margin: '0.25rem 0 0', color: 'var(--pj-color-text-muted)' }}>
             Category: {game.category} · Version {game.version} · Standalone Entry: <code>{game.entryUrl}</code>
           </p>
+          {game.originalAuthor && game.sourceRepository && (
+            <p style={{ margin: '0.25rem 0 0', fontSize: '0.85rem', color: 'var(--pj-color-text-muted)' }}>
+              Customized and maintained by PJ Game Studio. Based on open-source work by {game.originalAuthor} ({game.license}).
+            </p>
+          )}
         </div>
 
         <div className="toolbar-actions">
@@ -99,6 +105,12 @@ export default function GamePage({ games, slug, onNavigate, isDev }) {
       {game.status === 'restricted' && (
         <div className="alert-banner" role="alert">
           <strong>Restricted Game (Dev Preview Only):</strong> {game.restrictionReason || 'Excluded from public portal and production builds pending Phase 2 skill-based conversion.'}
+        </div>
+      )}
+
+      {game.status === 'draft' && (
+        <div className="alert-banner" role="status">
+          <strong>Draft Open-Source Import (Dev Preview Only):</strong> License: {game.licenseStatus} · Assets: {game.assetLicenseStatus} · Commercial Use Verified: {String(game.commercialUseVerified)}. {game.requiredImprovements}
         </div>
       )}
 

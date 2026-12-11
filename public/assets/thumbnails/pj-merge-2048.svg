@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="PJ Merge 2048 Draft Thumbnail">
+  <rect width="640" height="360" fill="#0d1326" />
+  <rect x="200" y="55" width="240" height="220" rx="16" fill="#1e293b" stroke="#38bdf8" stroke-width="3" />
+  <rect x="220" y="75" width="90" height="82" rx="10" fill="#fbbf24" />
+  <rect x="330" y="75" width="90" height="82" rx="10" fill="#f97316" />
+  <rect x="220" y="172" width="90" height="82" rx="10" fill="#38bdf8" />
+  <rect x="330" y="172" width="90" height="82" rx="10" fill="#8b5cf6" />
+  <text x="265" y="127" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="800" font-size="30" fill="#0f172a">2</text>
+  <text x="375" y="127" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="800" font-size="30" fill="#ffffff">4</text>
+  <text x="265" y="224" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="800" font-size="28" fill="#0f172a">16</text>
+  <text x="375" y="224" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="800" font-size="24" fill="#ffffff">2048</text>
+  <text x="320" y="325" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="800" font-size="22" fill="#f8fafc" letter-spacing="1.4">PJ MERGE 2048 · DRAFT</text>
+</svg>

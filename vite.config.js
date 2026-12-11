@@ -5,10 +5,37 @@ import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const AUDIT_VIRTUAL_ID = 'virtual:pjgs-dev-audit';
+const RESOLVED_AUDIT_ID = '\0' + AUDIT_VIRTUAL_ID;
 
 /**
- * Strips restricted and unpublished games (status !== 'published') from
- * Vite's production dist/ output while keeping them inspectable under `vite dev`.
+ * Exposes docs/open-source-audit.json exclusively in Vite dev server (`serve`),
+ * compiling to an empty array in production builds (`dist/`).
+ */
+function devAuditVirtualPlugin() {
+  let isServe = false;
+  return {
+    name: 'pjgs-dev-audit-virtual',
+    configResolved(config) {
+      isServe = config.command === 'serve';
+    },
+    resolveId(id) {
+      if (id === AUDIT_VIRTUAL_ID) return RESOLVED_AUDIT_ID;
+      return null;
+    },
+    load(id) {
+      if (id !== RESOLVED_AUDIT_ID) return null;
+      if (!isServe) return 'export default [];\n';
+      const auditPath = path.resolve(__dirname, 'docs', 'open-source-audit.json');
+      const data = fs.existsSync(auditPath) ? fs.readFileSync(auditPath, 'utf8') : '[]';
+      return `export default ${data};\n`;
+    }
+  };
+}
+
+/**
+ * Strips restricted and unpublished games (status !== 'published' or unverified rights)
+ * from Vite's production dist/ output while keeping them inspectable under `vite dev`.
  */
 function excludeNonPublishedGamesPlugin() {
   return {
@@ -23,12 +50,24 @@ function excludeNonPublishedGamesPlugin() {
       const published = [];
 
       for (const game of games) {
-        if (game.status === 'published') {
+        const isAllowedInProd =
+          game.status === 'published' &&
+          game.licenseStatus === 'approved' &&
+          game.assetLicenseStatus === 'approved' &&
+          game.commercialUseVerified === true;
+
+        if (isAllowedInProd) {
           published.push(game);
         } else {
           const excludedGameDir = path.join(distDir, 'games', game.slug);
           if (fs.existsSync(excludedGameDir)) {
             fs.rmSync(excludedGameDir, { recursive: true, force: true });
+          }
+          if (game.thumbnail) {
+            const excludedThumb = path.join(distDir, game.thumbnail.replace(/^\/+/, ''));
+            if (fs.existsSync(excludedThumb)) {
+              fs.rmSync(excludedThumb, { force: true });
+            }
           }
         }
       }
@@ -40,7 +79,7 @@ function excludeNonPublishedGamesPlugin() {
 }
 
 export default defineConfig({
-  plugins: [react(), excludeNonPublishedGamesPlugin()],
+  plugins: [react(), devAuditVirtualPlugin(), excludeNonPublishedGamesPlugin()],
   server: {
     port: 5173,
     strictPort: false

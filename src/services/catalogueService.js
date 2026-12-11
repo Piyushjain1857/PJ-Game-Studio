@@ -6,6 +6,16 @@ export function normalizeAssetPath(relPath) {
   return '/' + relPath.replace(/^\/+/, '');
 }
 
+export function isEligibleForPublic(item) {
+  return (
+    item &&
+    item.status === 'published' &&
+    item.licenseStatus === 'approved' &&
+    item.assetLicenseStatus === 'approved' &&
+    item.commercialUseVerified === true
+  );
+}
+
 export function filterCatalogueGames(rawGames, options = {}) {
   const { includeDevPreview = false } = options;
   if (!Array.isArray(rawGames)) return [];
@@ -18,7 +28,7 @@ export function filterCatalogueGames(rawGames, options = {}) {
       thumbnailUrl: normalizeAssetPath(item.thumbnail)
     }))
     .filter((item) => item.entryUrl && item.thumbnailUrl)
-    .filter((item) => (includeDevPreview ? true : item.status === 'published'));
+    .filter((item) => (includeDevPreview ? true : isEligibleForPublic(item)));
 }
 
 export async function fetchCatalogue(options = {}) {

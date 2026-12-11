@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="PJ Sky Dash Draft Thumbnail">
+  <rect width="640" height="360" fill="#0b1730" />
+  <rect x="360" y="40" width="52" height="105" rx="6" fill="#10b981" />
+  <rect x="360" y="210" width="52" height="90" rx="6" fill="#10b981" />
+  <circle cx="235" cy="175" r="24" fill="#38bdf8" />
+  <polygon points="256,170 278,176 256,184" fill="#facc15" />
+  <text x="320" y="330" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="800" font-size="22" fill="#f8fafc" letter-spacing="1.4">PJ SKY DASH · CONDITIONAL</text>
+</svg>

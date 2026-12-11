@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="PJ Dino Adventure Draft Thumbnail">
+  <rect width="640" height="360" fill="#111827" />
+  <line x1="110" y1="240" x2="530" y2="240" stroke="#94a3b8" stroke-width="4" />
+  <rect x="190" y="160" width="38" height="54" rx="6" fill="#e2e8f0" />
+  <rect x="210" y="142" width="30" height="24" rx="5" fill="#e2e8f0" />
+  <rect x="410" y="190" width="18" height="50" rx="4" fill="#22c55e" />
+  <rect x="398" y="205" width="42" height="12" rx="4" fill="#22c55e" />
+  <text x="320" y="325" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="800" font-size="22" fill="#f8fafc" letter-spacing="1.4">PJ DINO ADVENTURE · CONDITIONAL</text>
+</svg>
