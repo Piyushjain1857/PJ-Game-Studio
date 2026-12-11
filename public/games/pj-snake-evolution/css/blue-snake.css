@@ -10,7 +10,7 @@ body {
 a.snake-link,
 a.snake-link:link,
 a.snake-link:visited {
-    color: #ffffff;
+  color: #ffffff;
 }
 
 .snake-pause-screen {
@@ -27,14 +27,14 @@ a.snake-link:visited {
 }
 
 #snake-snakehead-alive {
-    background-image: url("images/green-head-snakeblock.png");
-    margin: 0px;
-    padding: 0px;
-    background-color: rgb(6, 104, 134);
-    position: absolute;
-    border: 0px solid #000000;
-    background-repeat: no-repeat;
-    border-radius: 4px;
+  background-image: url("src/css/images/green-head-snakeblock.png");
+  margin: 0px;
+  padding: 0px;
+  background-color: rgb(6, 104, 134);
+  position: absolute;
+  border: 0px solid #000000;
+  background-repeat: no-repeat;
+  border-radius: 4px;
 }
 
 .snake-snakebody-block {
@@ -42,11 +42,11 @@ a.snake-link:visited {
 }
 
 .snake-snakebody-alive {
-    background-image: url("images/snakeblock.png");
+  background-image: url("src/css/images/snakeblock.png");
 }
 
 .snake-snakebody-dead {
-    background-image: url("images/deadblock.png");
+  background-image: url("src/css/images/deadblock.png");
 }
 
 .snake-food-block {
