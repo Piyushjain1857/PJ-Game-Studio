@@ -238,6 +238,7 @@ h2.screen-title {
   .splash-orb {
     animation: pj-spin 2.4s linear infinite;
   }
+
   .splash-orb span {
     animation: pj-spin 2.4s linear infinite reverse;
   }
@@ -1057,6 +1058,7 @@ dialog.pj-dialog p {
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   .scr,
   #hud,
   #hud-hint,
@@ -1066,12 +1068,14 @@ dialog.pj-dialog p {
     transition-property: opacity;
     transition-duration: 0.08s;
   }
+
   .scr {
     transform: none;
   }
 }
 
 @media (forced-colors: active) {
+
   .btn,
   .skin-card,
   .panel,
@@ -1082,11 +1086,13 @@ dialog.pj-dialog p {
     background: Canvas;
     color: CanvasText;
   }
+
   .logo {
     color: CanvasText;
     background: none;
     filter: none;
   }
+
   :where(button, [role="button"]):focus-visible {
     outline: 3px solid Highlight;
   }

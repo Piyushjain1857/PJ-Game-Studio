@@ -1,4 +1,4 @@
-# Architecture — PJ Game Studio (Phase 1)
+# Architecture — PJ Game Studio (Phase 1.5 Extended)
 
 ## 1. Repository Layout
 
@@ -8,53 +8,40 @@ PJ-Game-Studio/
 │   ├── assets/
 │   │   ├── branding/          # logo.svg
 │   │   ├── icons/             # studio-icon.svg
-│   │   └── thumbnails/        # Original SVG thumbnails for all 6 games
+│   │   └── thumbnails/        # 12 SVG thumbnails (6 Phase 1 + 6 Phase 1.5 drafts)
 │   ├── games/
-│   │   ├── pj-color-rush/
-│   │   ├── pj-rock-paper-scissors/
-│   │   ├── pj-tic-tac-toe/
-│   │   ├── pj-chicken-roads/
-│   │   ├── pj-limbo/
-│   │   └── pj-mines/
+│   │   ├── pj-color-rush/            # Phase 1 published
+│   │   ├── pj-rock-paper-scissors/   # Phase 1 published
+│   │   ├── pj-tic-tac-toe/           # Phase 1 published
+│   │   ├── pj-limbo/                 # Phase 1 published
+│   │   ├── pj-chicken-roads/         # Phase 1 restricted
+│   │   ├── pj-mines/                 # Phase 1 restricted
+│   │   ├── pj-merge-2048/            # Phase 1.5 MIT approved draft
+│   │   ├── pj-snake-evolution/       # Phase 1.5 MIT approved draft
+│   │   ├── pj-block-puzzle/          # Phase 1.5 MIT conditional IP draft
+│   │   ├── pj-sky-dash/              # Phase 1.5 MIT conditional vector draft
+│   │   ├── pj-dino-adventure/        # Phase 1.5 BSD-3 conditional sprite draft
+│   │   └── pj-galaxy-attack/         # Phase 1.5 MIT approved draft
 │   ├── games.json
 │   └── favicon.svg
-├── src/
-│   ├── components/            # Navbar, Footer, GameCard
-│   ├── pages/                 # HomePage, GamePage, InfoPages (About, 404)
-│   ├── layouts/               # MainLayout (skip link, landmark structure)
-│   ├── hooks/                 # useRouter (History SPA navigation)
-│   ├── services/              # catalogueService.js (fetches & filters public/games.json)
-│   ├── utils/                 # fullscreen.js
-│   ├── styles/                # tokens.css (color/type/spacing tokens), portal.css
-│   ├── App.jsx
-│   └── main.jsx
-├── shared/
-│   ├── core/runtime.js        # Same-origin postMessage validation, stop-on-exit & fullscreen helper
-│   ├── audio/audio.js         # Gesture-unlocked Web Audio helper with suspend/resume
-│   ├── storage/storage.js     # Namespaced LocalStorage store + legacy key migration
-│   ├── monetization/          # monetization.js (Phase 1 disabled interface)
-│   └── sdk/platform.js        # Iframe embed detection & same-origin parent ready ping
-├── scripts/
-│   ├── sync-shared.mjs        # Mirrors shared/ -> public/shared/ (gitignored)
-│   └── game-validate.mjs      # Metadata, path, syntax, nested .git & dist/ exclusion checks
-├── tests/phase1.test.mjs      # Automated Node.js Phase 1 test suite
-├── docs/                      # Phase 1 technical & audit documentation
-├── exports/                   # Reserved directory for Phase 3 single-game exports
-└── .github/workflows/ci.yml   # Automated lint, build, validate & test CI workflow
+├── src/                       # Minimal React + Vite portal + dev-only audit matrix
+├── shared/                    # core/, audio/, storage/, monetization/, sdk/
+├── scripts/                   # sync-shared.mjs & extended game-validate.mjs
+├── tests/                     # phase1.test.mjs & phase15.test.mjs
+├── docs/                      # Phase 1 & Phase 1.5 audits, licenses & open-source-audit.json
+└── exports/                   # Reserved for Phase 3
 ```
 
 ---
 
-## 2. Game Isolation & Exit Safety
+## 2. Production vs Development Isolation
 
-- Each game lives inside its own self-contained folder under `public/games/<slug>/` with zero CSS or JavaScript globals shared across games.
-- **Standalone Execution:** Every game (`pj-color-rush`, `pj-rock-paper-scissors`, `pj-tic-tac-toe`, `pj-limbo`, `pj-chicken-roads`, `pj-mines`) resolves assets via relative paths and links `../../shared/...` cleanly without requiring the React app.
-- **Stop-on-Exit Contract:** When leaving a game route in [GamePage.jsx](../src/pages/GamePage.jsx), React sends `{ type: 'pjgs:stop', slug }` via exact `window.location.origin` target origin (`postMessage`), clears `iframe.src = 'about:blank'`, and `shared/core/runtime.js` halts active game loops and suspends Web Audio contexts on `message`, `pagehide`, and `visibilitychange`.
-- **Storage Namespacing:** Games migrate legacy keys (`limbo_*` -> `pjgs.pj-limbo.v1`; `pjcolorrush.v1` -> `pjcolorrush.save.v2`) without overwriting existing saves.
+- **Vite Virtual Dev Audit Module (`virtual:pjgs-dev-audit` in [vite.config.js](../vite.config.js)):** Injects `docs/open-source-audit.json` solely when `command === 'serve'` (`npm run dev`). Compiles to `export default []` in `npm run build` (`dist/`).
+- **Production Filter Plugin (`excludeNonPublishedGamesPlugin` in [vite.config.js](../vite.config.js)):** Verifies `status === 'published' && licenseStatus === 'approved' && assetLicenseStatus === 'approved' && commercialUseVerified === true`. All `draft` and `restricted` game directories and thumbnails are stripped from `dist/` and excluded from `dist/games.json`.
+- **Blocked/Unimported Isolation:** `pj-nitro-racing`, `pj-tower-builder`, `pj-hex-puzzle`, and `pj-quantum-tycoon` have zero files anywhere inside `public/` or `dist/`.
 
 ---
 
-## 3. Production Exclusion Architecture (`vite.config.js`)
+## 3. Shared Runtime & Validation Extension
 
-- During `npm run dev` (`import.meta.env.DEV === true`), `HomePage` renders both **Published Games** and a dedicated **Development Preview** section for `restricted` / `draft` / `testing` / `maintenance` titles.
-- During `npm run build` (`excludeNonPublishedGamesPlugin()` in [vite.config.js](../vite.config.js)), every game whose `status !== 'published'` is removed from `dist/games/` and filtered out of `dist/games.json` so restricted titles never ship in public production bundles.
+- `scripts/game-validate.mjs` enforces required license fields, `LICENSE*` + `NOTICE.md` preservation for imported open-source games, 40-char commit SHAs, blocked-candidate absence checks, ad/tracker & credential regex scans, JS syntax (`node --check`), broken relative link checks, nested `.git` checks, and `dist/` verification.

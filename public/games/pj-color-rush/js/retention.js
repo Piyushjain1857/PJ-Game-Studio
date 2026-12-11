@@ -3,7 +3,7 @@
    XP Level Progression & 14 Achievement Milestones
    ========================================================================== */
 (function (global) {
-  'use strict';
+  "use strict";
 
   const PJ = (global.PJColorRush = global.PJColorRush || {});
 
@@ -18,8 +18,8 @@
 
   function daysBetween(dayStrA, dayStrB) {
     if (!dayStrA || !dayStrB) return 999;
-    const a = new Date(dayStrA + 'T00:00:00Z');
-    const b = new Date(dayStrB + 'T00:00:00Z');
+    const a = new Date(dayStrA + "T00:00:00Z");
+    const b = new Date(dayStrB + "T00:00:00Z");
     if (Number.isNaN(a.getTime()) || Number.isNaN(b.getTime())) return 999;
     return Math.round((b.getTime() - a.getTime()) / 86400000);
   }
@@ -42,15 +42,31 @@
     const week = PJ.Save.weekKey();
     let changed = false;
 
-    if (s.missions.dayKey !== today || !Array.isArray(s.missions.items) || s.missions.items.length !== 3) {
-      const picked = pickDeterministic(PJ.CONST.DAILY_MISSION_POOL, 3, 'daily-' + today);
+    if (
+      s.missions.dayKey !== today ||
+      !Array.isArray(s.missions.items) ||
+      s.missions.items.length !== 3
+    ) {
+      const picked = pickDeterministic(
+        PJ.CONST.DAILY_MISSION_POOL,
+        3,
+        "daily-" + today,
+      );
       s.missions.dayKey = today;
-      s.missions.items = picked.map((tpl) => ({ id: tpl.id, progress: 0, claimed: false }));
+      s.missions.items = picked.map((tpl) => ({
+        id: tpl.id,
+        progress: 0,
+        claimed: false,
+      }));
       changed = true;
     }
 
     if (s.missions.weekKey !== week || !s.missions.weekly) {
-      const pickedW = pickDeterministic(PJ.CONST.WEEKLY_CHALLENGE_POOL, 1, 'weekly-' + week)[0];
+      const pickedW = pickDeterministic(
+        PJ.CONST.WEEKLY_CHALLENGE_POOL,
+        1,
+        "weekly-" + week,
+      )[0];
       s.missions.weekKey = week;
       s.missions.weekly = { id: pickedW.id, progress: 0, claimed: false };
       changed = true;
@@ -63,7 +79,9 @@
     ensureMissions();
     const s = PJ.Save.get();
     const dailyMap = new Map(PJ.CONST.DAILY_MISSION_POOL.map((m) => [m.id, m]));
-    const weeklyMap = new Map(PJ.CONST.WEEKLY_CHALLENGE_POOL.map((m) => [m.id, m]));
+    const weeklyMap = new Map(
+      PJ.CONST.WEEKLY_CHALLENGE_POOL.map((m) => [m.id, m]),
+    );
 
     const daily = s.missions.items
       .map((stateItem, idx) => {
@@ -75,7 +93,7 @@
           progress: Math.min(tpl.target, stateItem.progress),
           target: tpl.target,
           complete: stateItem.progress >= tpl.target,
-          claimed: stateItem.claimed
+          claimed: stateItem.claimed,
         };
       })
       .filter(Boolean);
@@ -89,7 +107,7 @@
             progress: Math.min(wTpl.target, wState.progress),
             target: wTpl.target,
             complete: wState.progress >= wTpl.target,
-            claimed: wState.claimed
+            claimed: wState.claimed,
           }
         : null;
 
@@ -109,8 +127,16 @@
       s.tc += bonusCoins;
       leveledUp = true;
       if (!silent && PJ.UI && PJ.UI.toast) {
-        PJ.UI.toast('Level ' + s.level + ' (' + PJ.CONST.rankForLevel(s.level) + ')! +' + bonusCoins + ' coins');
-        PJ.Audio.play('ach');
+        PJ.UI.toast(
+          "Level " +
+            s.level +
+            " (" +
+            PJ.CONST.rankForLevel(s.level) +
+            ")! +" +
+            bonusCoins +
+            " coins",
+        );
+        PJ.Audio.play("ach");
       }
     }
     return leveledUp;
@@ -121,7 +147,9 @@
     const s = PJ.Save.get();
     const allMissions = [];
     const dailyMap = new Map(PJ.CONST.DAILY_MISSION_POOL.map((m) => [m.id, m]));
-    const weeklyMap = new Map(PJ.CONST.WEEKLY_CHALLENGE_POOL.map((m) => [m.id, m]));
+    const weeklyMap = new Map(
+      PJ.CONST.WEEKLY_CHALLENGE_POOL.map((m) => [m.id, m]),
+    );
 
     s.missions.items.forEach((item) => {
       const tpl = dailyMap.get(item.id);
@@ -129,7 +157,8 @@
     });
     if (s.missions.weekly) {
       const wTpl = weeklyMap.get(s.missions.weekly.id);
-      if (wTpl && wTpl.metric === metric) allMissions.push({ item: s.missions.weekly, tpl: wTpl });
+      if (wTpl && wTpl.metric === metric)
+        allMissions.push({ item: s.missions.weekly, tpl: wTpl });
     }
 
     let updated = false;
@@ -141,9 +170,16 @@
       if (next !== prev) {
         item.progress = Math.min(tpl.target, next);
         updated = true;
-        if (prev < tpl.target && item.progress >= tpl.target && PJ.UI && PJ.UI.toast) {
-          PJ.UI.toast('Mission Complete: ' + tpl.title + '! Claim reward in Missions');
-          PJ.Audio.play('ach');
+        if (
+          prev < tpl.target &&
+          item.progress >= tpl.target &&
+          PJ.UI &&
+          PJ.UI.toast
+        ) {
+          PJ.UI.toast(
+            "Mission Complete: " + tpl.title + "! Claim reward in Missions",
+          );
+          PJ.Audio.play("ach");
         }
       }
     }
@@ -164,7 +200,7 @@
     addXp(tpl.rewardXp, false);
     checkAchievements({ score: 0, obstacles: 0, maxCombo: 1 });
     PJ.Save.save();
-    PJ.Audio.play('buy');
+    PJ.Audio.play("buy");
     return tpl;
   }
 
@@ -182,7 +218,7 @@
     addXp(tpl.rewardXp, false);
     checkAchievements({ score: 0, obstacles: 0, maxCombo: 1 });
     PJ.Save.save();
-    PJ.Audio.play('ach');
+    PJ.Audio.play("ach");
     return tpl;
   }
 
@@ -194,7 +230,7 @@
     const claimedToday = last === today;
 
     let currentStreak = s.daily.streak;
-    if (!claimedToday && diff > 1 && last !== '') {
+    if (!claimedToday && diff > 1 && last !== "") {
       currentStreak = 0; // Streak expired after missing a day
     }
 
@@ -212,7 +248,7 @@
       canAdBonusToday,
       activeDayIndex,
       streak: claimedToday ? currentStreak : currentStreak + 1,
-      rewards: PJ.CONST.DAILY_REWARDS
+      rewards: PJ.CONST.DAILY_REWARDS,
     };
   }
 
@@ -229,7 +265,7 @@
     addXp(reward.xp, false);
     checkAchievements({ score: 0, obstacles: 0, maxCombo: 1 });
     PJ.Save.save();
-    PJ.Audio.play('ach');
+    PJ.Audio.play("ach");
     return reward;
   }
 
@@ -244,7 +280,7 @@
     addXp(Math.round(reward.xp * 0.5), false);
     checkAchievements({ score: 0, obstacles: 0, maxCombo: 1 });
     PJ.Save.save();
-    PJ.Audio.play('ach');
+    PJ.Audio.play("ach");
     return reward;
   }
 
@@ -266,9 +302,11 @@
       PJ.Save.save();
       const first = newlyUnlocked[0];
       if (PJ.UI && PJ.UI.toast) {
-        PJ.UI.toast('Achievement: ' + first.name + ' (+' + first.reward + ' coins)');
+        PJ.UI.toast(
+          "Achievement: " + first.name + " (+" + first.reward + " coins)",
+        );
       }
-      PJ.Audio.play('ach');
+      PJ.Audio.play("ach");
     }
     return newlyUnlocked;
   }
@@ -281,7 +319,7 @@
       (m.weekly && m.weekly.complete && !m.weekly.claimed);
     return {
       daily: d.canClaimToday,
-      missions: missionReady
+      missions: missionReady,
     };
   }
 
@@ -296,6 +334,6 @@
     claimDailyReward,
     claimDailyAdBonus,
     checkAchievements,
-    hasUnclaimedBadges
+    hasUnclaimedBadges,
   };
 })(window);

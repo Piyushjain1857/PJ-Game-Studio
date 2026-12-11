@@ -1,183 +1,269 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mines Pro | PJ Game Studio (Restricted Dev Preview)</title>
-  <link rel="stylesheet" href="style.css">
-</head>
-<body class="dark-theme">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mines Pro | PJ Game Studio (Restricted Dev Preview)</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body class="dark-theme">
+    <div class="bg-glow-orb orb-1"></div>
+    <div class="bg-glow-orb orb-2"></div>
+    <div class="bg-glow-orb orb-3"></div>
 
-  <div class="bg-glow-orb orb-1"></div>
-  <div class="bg-glow-orb orb-2"></div>
-  <div class="bg-glow-orb orb-3"></div>
-
-  <div class="container-fluid py-4 min-vh-100 d-flex flex-column justify-content-between relative-container">
-    
-    <header class="row justify-content-between align-items-center mb-4 px-2 px-md-4 header-panel glass-card">
-      <div class="col-auto d-flex align-items-center gap-2">
-        <div class="logo-icon" aria-hidden="true">💎</div>
-        <h1 class="logo-text m-0">MINES<span>PRO</span></h1>
-      </div>
-      
-      <div class="col-auto d-flex align-items-center gap-3">
-        <div class="balance-card d-flex align-items-center gap-2 px-3 py-2">
-          <span class="text-success" aria-hidden="true">💼</span>
-          <span class="balance-label d-none d-sm-inline">Balance:</span>
-          <span class="balance-amount">$<span id="userBalance">1,000.00</span></span>
-          <button type="button" id="refillBtn" class="btn btn-sm refill-btn" title="Refill Balance">↻ Refill</button>
+    <div
+      class="container-fluid py-4 min-vh-100 d-flex flex-column justify-content-between relative-container"
+    >
+      <header
+        class="row justify-content-between align-items-center mb-4 px-2 px-md-4 header-panel glass-card"
+      >
+        <div class="col-auto d-flex align-items-center gap-2">
+          <div class="logo-icon" aria-hidden="true">💎</div>
+          <h1 class="logo-text m-0">MINES<span>PRO</span></h1>
         </div>
-        <button type="button" id="soundToggle" class="btn sound-btn" title="Toggle Sound">
-          <span id="soundIcon" aria-hidden="true">🔊</span>
-        </button>
-      </div>
-    </header>
 
-    <main class="row g-4 justify-content-center align-items-stretch flex-grow-1 mb-4">
-      
-      <section class="col-12 col-lg-4 col-xl-3">
-        <div class="glass-card control-panel p-4 h-100 d-flex flex-column justify-content-between">
-          <div>
-            <h3 class="panel-title mb-4">🎚️ Game Settings</h3>
-            
-            <div class="mb-4">
-              <label for="stakeAmount" class="form-label d-flex justify-content-between">
-                <span>Bet Amount</span>
-                <span class="text-muted">Min: $1</span>
-              </label>
-              <div class="input-group bet-input-group mb-2">
-                <span class="input-group-text">$</span>
-                <input type="number" id="stakeAmount" class="form-control bet-input" min="1" step="0.5" value="10" placeholder="10.00">
-              </div>
-              <div class="d-flex gap-2">
-                <button type="button" class="btn bet-quick-btn col" onclick="adjustStake('half')">½</button>
-                <button type="button" class="btn bet-quick-btn col" onclick="adjustStake('double')">2x</button>
-                <button type="button" class="btn bet-quick-btn col" onclick="adjustStake('max')">Max</button>
-              </div>
-            </div>
+        <div class="col-auto d-flex align-items-center gap-3">
+          <div class="balance-card d-flex align-items-center gap-2 px-3 py-2">
+            <span class="text-success" aria-hidden="true">💼</span>
+            <span class="balance-label d-none d-sm-inline">Balance:</span>
+            <span class="balance-amount"
+              >$<span id="userBalance">1,000.00</span></span
+            >
+            <button
+              type="button"
+              id="refillBtn"
+              class="btn btn-sm refill-btn"
+              title="Refill Balance"
+            >
+              ↻ Refill
+            </button>
+          </div>
+          <button
+            type="button"
+            id="soundToggle"
+            class="btn sound-btn"
+            title="Toggle Sound"
+          >
+            <span id="soundIcon" aria-hidden="true">🔊</span>
+          </button>
+        </div>
+      </header>
 
-            <div class="mb-4">
-              <label for="minesCount" class="form-label d-flex justify-content-between">
-                <span>Mines Count</span>
-                <span class="badge bg-danger-subtle text-danger" id="minesBadge">5 Mines</span>
-              </label>
-              <div class="range-container">
-                <input type="range" id="minesCount" class="form-range custom-slider" min="1" max="24" value="5">
-                <div class="range-labels">
-                  <span>1</span>
-                  <span>5</span>
-                  <span>10</span>
-                  <span>15</span>
-                  <span>20</span>
-                  <span>24</span>
+      <main
+        class="row g-4 justify-content-center align-items-stretch flex-grow-1 mb-4"
+      >
+        <section class="col-12 col-lg-4 col-xl-3">
+          <div
+            class="glass-card control-panel p-4 h-100 d-flex flex-column justify-content-between"
+          >
+            <div>
+              <h3 class="panel-title mb-4">🎚️ Game Settings</h3>
+
+              <div class="mb-4">
+                <label
+                  for="stakeAmount"
+                  class="form-label d-flex justify-content-between"
+                >
+                  <span>Bet Amount</span>
+                  <span class="text-muted">Min: $1</span>
+                </label>
+                <div class="input-group bet-input-group mb-2">
+                  <span class="input-group-text">$</span>
+                  <input
+                    type="number"
+                    id="stakeAmount"
+                    class="form-control bet-input"
+                    min="1"
+                    step="0.5"
+                    value="10"
+                    placeholder="10.00"
+                  />
+                </div>
+                <div class="d-flex gap-2">
+                  <button
+                    type="button"
+                    class="btn bet-quick-btn col"
+                    onclick="adjustStake('half')"
+                  >
+                    ½
+                  </button>
+                  <button
+                    type="button"
+                    class="btn bet-quick-btn col"
+                    onclick="adjustStake('double')"
+                  >
+                    2x
+                  </button>
+                  <button
+                    type="button"
+                    class="btn bet-quick-btn col"
+                    onclick="adjustStake('max')"
+                  >
+                    Max
+                  </button>
+                </div>
+              </div>
+
+              <div class="mb-4">
+                <label
+                  for="minesCount"
+                  class="form-label d-flex justify-content-between"
+                >
+                  <span>Mines Count</span>
+                  <span
+                    class="badge bg-danger-subtle text-danger"
+                    id="minesBadge"
+                    >5 Mines</span
+                  >
+                </label>
+                <div class="range-container">
+                  <input
+                    type="range"
+                    id="minesCount"
+                    class="form-range custom-slider"
+                    min="1"
+                    max="24"
+                    value="5"
+                  />
+                  <div class="range-labels">
+                    <span>1</span>
+                    <span>5</span>
+                    <span>10</span>
+                    <span>15</span>
+                    <span>20</span>
+                    <span>24</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="row g-2 mb-4">
+                <div class="col-6">
+                  <div class="preview-metric">
+                    <span class="preview-label">Multiplier</span>
+                    <div class="preview-value" id="multiplier">1.00x</div>
+                  </div>
+                </div>
+                <div class="col-6">
+                  <div class="preview-metric">
+                    <span class="preview-label">Next Tile</span>
+                    <div class="preview-value text-warning" id="nextMultiplier">
+                      1.24x
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
 
-            <div class="row g-2 mb-4">
+            <div class="action-buttons-group">
+              <button
+                type="button"
+                id="startBtn"
+                class="btn btn-action-start w-100 py-3 mb-2"
+              >
+                ▶ Start Game
+              </button>
+              <button
+                type="button"
+                id="cashoutBtn"
+                class="btn btn-action-cashout w-100 py-3"
+                disabled
+              >
+                💰 Cash Out ($<span id="winnings">0.00</span>)
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <section
+          class="col-12 col-lg-8 col-xl-7 d-flex align-items-center justify-content-center"
+        >
+          <div
+            class="glass-card game-board-panel w-100 h-100 d-flex flex-column align-items-center justify-content-center p-3 relative-container"
+          >
+            <canvas id="effectsCanvas" class="effects-canvas"></canvas>
+
+            <div class="grid-outer-container">
+              <div
+                id="gameStatusBanner"
+                class="status-banner mb-3 text-center opacity-0"
+              >
+                <span id="statusText">Configure Bet & Start</span>
+              </div>
+
+              <div id="grid" class="mines-grid gap-2"></div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="row g-4">
+        <div class="col-12 col-md-6 col-lg-4">
+          <div class="glass-card p-3 h-100">
+            <h4 class="footer-panel-title mb-3">Live Statistics</h4>
+            <div class="row g-3 text-center">
               <div class="col-6">
-                <div class="preview-metric">
-                  <span class="preview-label">Multiplier</span>
-                  <div class="preview-value" id="multiplier">1.00x</div>
+                <div class="stats-item">
+                  <span class="stats-label">Games Played</span>
+                  <span class="stats-value" id="statsGames">0</span>
                 </div>
               </div>
               <div class="col-6">
-                <div class="preview-metric">
-                  <span class="preview-label">Next Tile</span>
-                  <div class="preview-value text-warning" id="nextMultiplier">1.24x</div>
+                <div class="stats-item">
+                  <span class="stats-label">Net Profit</span>
+                  <span class="stats-value" id="statsProfit">$0.00</span>
+                </div>
+              </div>
+              <div class="col-6">
+                <div class="stats-item">
+                  <span class="stats-label">Win Rate</span>
+                  <span class="stats-value" id="statsWinrate">0%</span>
+                </div>
+              </div>
+              <div class="col-6">
+                <div class="stats-item">
+                  <span class="stats-label">Win Streak</span>
+                  <span class="stats-value text-warning" id="statsStreak"
+                    >0</span
+                  >
                 </div>
               </div>
             </div>
           </div>
-
-          <div class="action-buttons-group">
-            <button type="button" id="startBtn" class="btn btn-action-start w-100 py-3 mb-2">▶ Start Game</button>
-            <button type="button" id="cashoutBtn" class="btn btn-action-cashout w-100 py-3" disabled>💰 Cash Out ($<span id="winnings">0.00</span>)</button>
-          </div>
         </div>
-      </section>
 
-      <section class="col-12 col-lg-8 col-xl-7 d-flex align-items-center justify-content-center">
-        <div class="glass-card game-board-panel w-100 h-100 d-flex flex-column align-items-center justify-content-center p-3 relative-container">
-          
-          <canvas id="effectsCanvas" class="effects-canvas"></canvas>
-
-          <div class="grid-outer-container">
-            <div id="gameStatusBanner" class="status-banner mb-3 text-center opacity-0">
-              <span id="statusText">Configure Bet & Start</span>
-            </div>
-            
-            <div id="grid" class="mines-grid gap-2">
-            </div>
-          </div>
-
-        </div>
-      </section>
-    </main>
-
-    <footer class="row g-4">
-      <div class="col-12 col-md-6 col-lg-4">
-        <div class="glass-card p-3 h-100">
-          <h4 class="footer-panel-title mb-3">Live Statistics</h4>
-          <div class="row g-3 text-center">
-            <div class="col-6">
-              <div class="stats-item">
-                <span class="stats-label">Games Played</span>
-                <span class="stats-value" id="statsGames">0</span>
-              </div>
-            </div>
-            <div class="col-6">
-              <div class="stats-item">
-                <span class="stats-label">Net Profit</span>
-                <span class="stats-value" id="statsProfit">$0.00</span>
-              </div>
-            </div>
-            <div class="col-6">
-              <div class="stats-item">
-                <span class="stats-label">Win Rate</span>
-                <span class="stats-value" id="statsWinrate">0%</span>
-              </div>
-            </div>
-            <div class="col-6">
-              <div class="stats-item">
-                <span class="stats-label">Win Streak</span>
-                <span class="stats-value text-warning" id="statsStreak">0</span>
-              </div>
+        <div class="col-12 col-md-6 col-lg-8">
+          <div class="glass-card p-3 h-100">
+            <h4 class="footer-panel-title mb-3">Recent Bets</h4>
+            <div class="table-responsive history-table-container">
+              <table
+                class="table table-dark table-hover m-0 history-table align-middle"
+              >
+                <thead>
+                  <tr>
+                    <th>Time</th>
+                    <th>Bet Amount</th>
+                    <th>Mines Count</th>
+                    <th>Multiplier</th>
+                    <th>Outcome</th>
+                    <th>Profit/Loss</th>
+                  </tr>
+                </thead>
+                <tbody id="historyLog">
+                  <tr class="empty-row">
+                    <td colspan="6" class="text-center text-muted py-3">
+                      No games played yet. Start bet to see logs.
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
             </div>
           </div>
         </div>
-      </div>
+      </footer>
+    </div>
 
-      <div class="col-12 col-md-6 col-lg-8">
-        <div class="glass-card p-3 h-100">
-          <h4 class="footer-panel-title mb-3">Recent Bets</h4>
-          <div class="table-responsive history-table-container">
-            <table class="table table-dark table-hover m-0 history-table align-middle">
-              <thead>
-                <tr>
-                  <th>Time</th>
-                  <th>Bet Amount</th>
-                  <th>Mines Count</th>
-                  <th>Multiplier</th>
-                  <th>Outcome</th>
-                  <th>Profit/Loss</th>
-                </tr>
-              </thead>
-              <tbody id="historyLog">
-                <tr class="empty-row">
-                  <td colspan="6" class="text-center text-muted py-3">No games played yet. Start bet to see logs.</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-    </footer>
-
-  </div>
-
-  <script defer src="../../shared/core/runtime.js"></script>
-  <script defer src="../../shared/sdk/platform.js"></script>
-  <script defer src="script.js"></script>
-</body>
+    <script defer src="../../shared/core/runtime.js"></script>
+    <script defer src="../../shared/sdk/platform.js"></script>
+    <script defer src="script.js"></script>
+  </body>
 </html>

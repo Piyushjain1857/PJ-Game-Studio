@@ -394,8 +394,9 @@ await runTest('3. Catalogue Service Filtering & Safe Asset Validation', async ()
   assert.ok(pubOnly.every((g) => g.status === 'published'));
 
   const devView = filterCatalogueGames(raw, { includeDevPreview: true });
-  assert.equal(devView.length, 6);
+  assert.equal(devView.length, 12);
   assert.equal(devView.filter((g) => g.status === 'restricted').length, 2);
+  assert.equal(devView.filter((g) => g.status === 'draft').length, 6);
 
   // Reject unsafe scripts/URLs
   const malicious = filterCatalogueGames([

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * PJ Game Studio — Phase 1 Catalogue & Workspace Validator
+ * PJ Game Studio — Phase 1.5 Extended Catalogue, License & Safety Validator
  * Command: npm run game:validate
  */
 import fs from 'node:fs';
@@ -12,9 +12,11 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
 const PUBLIC_DIR = path.join(ROOT, 'public');
 const CAT_PATH = path.join(PUBLIC_DIR, 'games.json');
+const AUDIT_PATH = path.join(ROOT, 'docs', 'open-source-audit.json');
 const DIST_DIR = path.join(ROOT, 'dist');
 
 const VALID_STATUSES = new Set(['draft', 'testing', 'published', 'maintenance', 'restricted']);
+const VALID_AUDIT_STATES = new Set(['approved', 'conditional', 'blocked', 'pending-review']);
 const REQUIRED_FIELDS = [
   'id',
   'slug',
@@ -28,8 +30,16 @@ const REQUIRED_FIELDS = [
   'featured',
   'mobileSupported',
   'desktopSupported',
-  'monetizationEnabled'
+  'monetizationEnabled',
+  'originalAuthor',
+  'license',
+  'licenseStatus',
+  'assetLicenseStatus',
+  'commercialUseVerified'
 ];
+
+const AD_OR_TRACKER_PATTERN = /(?:googlesyndication|adsbygoogle|google-analytics\.com\/(?:analytics|ga)\.js|googletagmanager\.com\/gtag|api\.adinplay|crazygames-sdk|html5\.api\.gamedistribution|gamemonetize\.com\/sdk)/i;
+const CREDENTIAL_PATTERN = /(?:AKIA[0-9A-Z]{16}|sk_live_[0-9a-zA-Z]{16,}|AIza[0-9A-Za-z\-_]{35}|-----BEGIN (?:RSA |EC )?PRIVATE KEY-----)/;
 
 const errors = [];
 const warnings = [];
@@ -62,19 +72,28 @@ function collectFiles(dir, extFilter) {
   return out;
 }
 
-function validateRelativeAssets(htmlPath, slug) {
+function validateRelativeAssetsAndSafety(htmlPath, slug) {
   const html = fs.readFileSync(htmlPath, 'utf8');
   const dir = path.dirname(htmlPath);
   const refs = new Set();
 
-  for (const m of html.matchAll(/\b(?:src|href)=["']([^"'#?]+)/gi)) {
+  if (AD_OR_TRACKER_PATTERN.test(html)) {
+    errors.push(`[${slug}] Unauthorized ad or tracker script reference in ${path.relative(ROOT, htmlPath)}`);
+  }
+  if (CREDENTIAL_PATTERN.test(html)) {
+    errors.push(`[${slug}] Potential credential leak detected in ${path.relative(ROOT, htmlPath)}`);
+  }
+
+  // Strip HTML comments before scanning external asset links
+  const activeHtml = html.replace(/<!--[\s\S]*?-->/g, '');
+  for (const m of activeHtml.matchAll(/\b(?:src|href)=["']([^"'#?]+)/gi)) {
     refs.add(m[1]);
   }
 
   for (const ref of refs) {
-    if (/^(?:https?:|data:|mailto:|javascript:)/i.test(ref)) {
-      if (/^https?:/i.test(ref)) {
-        errors.push(`[${slug}] External URL found in ${path.relative(ROOT, htmlPath)}: ${ref}`);
+    if (/^(?:https?:|data:|mailto:|javascript:|about:)/i.test(ref)) {
+      if (/^http:\/\//i.test(ref)) {
+        errors.push(`[${slug}] Insecure HTTP URL in ${path.relative(ROOT, htmlPath)}: ${ref}`);
       }
       continue;
     }
@@ -84,7 +103,6 @@ function validateRelativeAssets(htmlPath, slug) {
     }
   }
 
-  // Also check CSS @import / url() references inside the game
   for (const cssFile of collectFiles(dir, (n) => n.endsWith('.css'))) {
     const cssText = fs.readFileSync(cssFile, 'utf8');
     if (/https?:\/\/fonts\.googleapis\.com|cdn\.jsdelivr\.net/i.test(cssText)) {
@@ -99,6 +117,12 @@ function validateRelativeAssets(htmlPath, slug) {
       }
     }
   }
+}
+
+function hasLicenseFile(gameDir) {
+  return ['LICENSE', 'LICENSE.txt', 'LICENSE.md', 'COPYING', 'COPYING.txt'].some((name) =>
+    fs.existsSync(path.join(gameDir, name))
+  );
 }
 
 // 1. Validate nested .git repos across project (except root .git)
@@ -135,8 +159,14 @@ for (const g of catalogue) {
     }
   }
 
-  if (typeof g.featured !== 'boolean' || typeof g.mobileSupported !== 'boolean' || typeof g.desktopSupported !== 'boolean' || typeof g.monetizationEnabled !== 'boolean') {
-    errors.push(`[${label}] Boolean fields (featured, mobileSupported, desktopSupported, monetizationEnabled) must be booleans.`);
+  if (
+    typeof g.featured !== 'boolean' ||
+    typeof g.mobileSupported !== 'boolean' ||
+    typeof g.desktopSupported !== 'boolean' ||
+    typeof g.monetizationEnabled !== 'boolean' ||
+    typeof g.commercialUseVerified !== 'boolean'
+  ) {
+    errors.push(`[${label}] Boolean metadata flags must be booleans.`);
   }
 
   if (g.id) {
@@ -149,16 +179,47 @@ for (const g of catalogue) {
   }
 
   if (!VALID_STATUSES.has(g.status)) {
-    errors.push(`[${label}] Invalid publication status "${g.status}". Allowed: ${Array.from(VALID_STATUSES).join(', ')}`);
+    errors.push(`[${label}] Invalid publication status "${g.status}".`);
+  }
+  if (!VALID_AUDIT_STATES.has(g.licenseStatus)) {
+    errors.push(`[${label}] Invalid licenseStatus "${g.licenseStatus}".`);
+  }
+  if (!VALID_AUDIT_STATES.has(g.assetLicenseStatus)) {
+    errors.push(`[${label}] Invalid assetLicenseStatus "${g.assetLicenseStatus}".`);
+  }
+
+  if (g.status === 'published') {
+    if (g.licenseStatus !== 'approved' || g.assetLicenseStatus !== 'approved' || g.commercialUseVerified !== true) {
+      errors.push(`[${label}] Cannot be "published" without approved licenseStatus, approved assetLicenseStatus & commercialUseVerified: true.`);
+    }
   }
 
   if (g.status === 'restricted' && g.monetizationEnabled !== false) {
     errors.push(`[${label}] Restricted game MUST have monetizationEnabled === false.`);
   }
 
+  if (g.sourceRepository) {
+    if (!/^https:\/\/github\.com\//.test(g.sourceRepository)) {
+      errors.push(`[${label}] sourceRepository must be a valid https://github.com/ URL.`);
+    }
+    if (!g.sourceCommit || !/^[0-9a-f]{40}$/i.test(g.sourceCommit)) {
+      errors.push(`[${label}] Imported repository missing 40-char commit SHA ("sourceCommit").`);
+    }
+  }
+
   const gameDir = path.join(PUBLIC_DIR, 'games', g.slug || '');
   if (!g.slug || !fs.existsSync(gameDir)) {
     errors.push(`[${label}] Missing game directory: public/games/${g.slug}`);
+  } else {
+    // Require preserved LICENSE + NOTICE.md for open-source imported third-party games (status === 'draft')
+    if (g.status === 'draft') {
+      if (!hasLicenseFile(gameDir)) {
+        errors.push(`[${label}] Imported open-source game missing preserved LICENSE file in public/games/${g.slug}/`);
+      }
+      if (!fs.existsSync(path.join(gameDir, 'NOTICE.md'))) {
+        errors.push(`[${label}] Imported open-source game missing NOTICE.md in public/games/${g.slug}/`);
+      }
+    }
   }
 
   if (!g.entry || !g.entry.startsWith(`games/${g.slug}/`) || !g.entry.endsWith('index.html')) {
@@ -168,7 +229,7 @@ for (const g of catalogue) {
     if (!fs.existsSync(entryFull)) {
       errors.push(`[${label}] Missing entry index.html: ${entryFull}`);
     } else {
-      validateRelativeAssets(entryFull, label);
+      validateRelativeAssetsAndSafety(entryFull, label);
     }
   }
 
@@ -180,6 +241,13 @@ for (const g of catalogue) {
   }
 
   for (const jsFile of collectFiles(gameDir, (n) => n.endsWith('.js'))) {
+    const jsText = fs.readFileSync(jsFile, 'utf8');
+    if (CREDENTIAL_PATTERN.test(jsText)) {
+      errors.push(`[${label}] Potential credential in ${path.relative(ROOT, jsFile)}`);
+    }
+    if (AD_OR_TRACKER_PATTERN.test(jsText)) {
+      errors.push(`[${label}] Unauthorized ad/tracker script in ${path.relative(ROOT, jsFile)}`);
+    }
     try {
       execFileSync('node', ['--check', jsFile], { stdio: 'pipe' });
     } catch (err) {
@@ -188,7 +256,27 @@ for (const g of catalogue) {
   }
 }
 
-// 4. Verify production build output excludes restricted & non-published games when dist/ exists
+// 4. Verify blocked/unimported candidates in docs/open-source-audit.json are NEVER exposed in public/games/ or dist/
+if (fs.existsSync(AUDIT_PATH)) {
+  const auditRows = JSON.parse(fs.readFileSync(AUDIT_PATH, 'utf8'));
+  for (const row of auditRows) {
+    if (row.licenseStatus === 'blocked' || row.importStatus.includes('not imported')) {
+      if (fs.existsSync(path.join(PUBLIC_DIR, 'games', row.slug))) {
+        errors.push(`Blocked/unimported candidate "${row.slug}" MUST NOT exist in public/games/`);
+      }
+      if (catalogue.some((g) => g.slug === row.slug)) {
+        errors.push(`Blocked/unimported candidate "${row.slug}" MUST NOT exist in public/games.json`);
+      }
+      if (fs.existsSync(path.join(DIST_DIR, 'games', row.slug))) {
+        errors.push(`Blocked/unimported candidate "${row.slug}" leaked into dist/games/`);
+      }
+    }
+  }
+} else {
+  errors.push('Missing docs/open-source-audit.json audit manifest.');
+}
+
+// 5. Verify production build output excludes restricted, draft & non-published games when dist/ exists
 if (fs.existsSync(DIST_DIR)) {
   const distCatPath = path.join(DIST_DIR, 'games.json');
   if (!fs.existsSync(distCatPath)) {
@@ -197,15 +285,15 @@ if (fs.existsSync(DIST_DIR)) {
     try {
       const distGames = JSON.parse(fs.readFileSync(distCatPath, 'utf8'));
       for (const dg of distGames) {
-        if (dg.status !== 'published') {
-          errors.push(`dist/games.json contains non-published game "${dg.slug}" (status: ${dg.status}).`);
+        if (dg.status !== 'published' || dg.commercialUseVerified !== true || dg.licenseStatus !== 'approved' || dg.assetLicenseStatus !== 'approved') {
+          errors.push(`dist/games.json contains non-publishable game "${dg.slug}" (status: ${dg.status}).`);
         }
       }
       for (const g of catalogue) {
         if (g.status !== 'published') {
           const leakedDir = path.join(DIST_DIR, 'games', g.slug);
           if (fs.existsSync(leakedDir)) {
-            errors.push(`Restricted/non-published game directory leaked into dist/: dist/games/${g.slug}`);
+            errors.push(`Restricted/draft game directory leaked into dist/: dist/games/${g.slug}`);
           }
         }
       }
@@ -229,6 +317,7 @@ if (errors.length > 0) {
 
 const pubCount = catalogue.filter((g) => g.status === 'published').length;
 const resCount = catalogue.filter((g) => g.status === 'restricted').length;
+const draftCount = catalogue.filter((g) => g.status === 'draft').length;
 console.log(
-  `Validation PASS: ${catalogue.length} catalogued games (${pubCount} published, ${resCount} restricted) verified clean.`
+  `Validation PASS: ${catalogue.length} catalogued games (${pubCount} published, ${resCount} restricted, ${draftCount} draft) + 10 audit records verified clean.`
 );

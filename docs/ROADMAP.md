@@ -1,16 +1,19 @@
 # Development Roadmap — PJ Game Studio
 
 ## Phase 1 (Completed)
-- Establish static React.js + Vite monorepo architecture (`src/`, `public/`, `shared/`, `scripts/`, `tests/`, `docs/`).
-- Preserve `pj-color-rush` safely and import all 5 external GitHub games without nested `.git` directories.
-- Enforce Commercial Publishing Safety: inspect `Chicken_Roads`, `Limbo`, and `Mines`; mark casino/wagering titles (`pj-chicken-roads`, `pj-mines`) as `restricted` with original source preserved, monetization disabled, and automatic exclusion from `dist/` builds.
-- Ship centralized `public/games.json`, Dev-Only Preview UI, design tokens, `npm run lint`, `npm run game:validate`, and `npm test`.
+- Static React + Vite multi-game foundation, design tokens, `shared/` runtime isolation, first 6 games migrated (`4 published`, `2 restricted`), initial validator & test suite.
+
+## Phase 1.5 (Completed)
+- Audited all 10 external open-source candidates at exact commit SHAs, inspecting `LICENSE`, headers, third-party vendor libs, fonts, audio & trademarks.
+- Safely imported 6 legally viable `draft` titles (`3` commercial-approved, `3` conditional pending Phase 2 IP/asset replacement) with preserved `LICENSE*` + `NOTICE.md` files, namespaced storage, removed telemetry/CDNs, and SVG thumbnails.
+- Blocked/deferred `4` incompatible or unverified candidates (`pj-hex-puzzle`, `pj-nitro-racing`, `pj-tower-builder`, `pj-quantum-tycoon`) strictly outside `public/` & `dist/`.
+- Extended Dev Preview with the 10-candidate license/import/compatibility matrix and hardened `scripts/game-validate.mjs`.
 
 ## Phase 2 (Next Planned Phase)
-1. **Skill-Based Game Conversions:** Replace simulated gambling/cash-out mechanics in `pj-chicken-roads` (traffic lane dodging) and `pj-mines` (Minesweeper clue puzzle), verify clean logic, and promote to `published` (a reference prototype from the earlier workspace sits safely in `.backups/pre-phase1/`).
-2. **Gameplay Upgrades:** Add AI modes/board sizes to `pj-tic-tac-toe`, Best-of-N / Tournament / Local 2P to `pj-rock-paper-scissors`, and richer reflex mechanics to `pj-limbo`.
-3. **Premium Website UI & Discovery:** Add search, category filters, Favorites/Recent lists, rich game landing pages, metadata/SEO tags, and refined arcade artwork (`PNG` thumbnails).
+1. Convert Phase 1 `restricted` games (`pj-chicken-roads`, `pj-mines`) into original skill-based titles.
+2. Replace conditional assets & trademarks (`pj-block-puzzle`, `pj-sky-dash`, `pj-dino-adventure`) with 100% original PJ Game Studio graphics/audio and IP review.
+3. Build clean-room vanilla HTML5/Canvas/WebGL replacements for blocked/deferred candidates (`PJ Hex Orbit`, `PJ Nitro Racing`, `PJ Tower Builder`, `PJ Quantum Tycoon`).
+4. Deliver premium Phase 2 portal UI (search, filters, favorites, rich game pages) and game-specific feature upgrades listed in [GAME_CUSTOMIZATION_PLAN.md](./GAME_CUSTOMIZATION_PLAN.md).
 
-## Phase 3 (Future Publishing & Monetization)
-1. Enable `shared/monetization/` and `shared/sdk/` adapters for CrazyGames SDK v3, GameDistribution, GameMonetize, and approved website monetization (strictly disabled until publisher IDs & portal QA approvals are received).
-2. Restore single-game ZIP packaging & validation pipeline (`exports/`) and external deployment setup (Cloudflare Pages + GitHub repository launch).
+## Phase 3 (Future Monetization & Portal Publishing)
+- Integrate official portal ad SDKs (`CrazyGames`, `GameDistribution`, `GameMonetize`), approved website monetization, and single-game ZIP packaging pipeline under `exports/`.

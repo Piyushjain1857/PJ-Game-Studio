@@ -11,7 +11,7 @@
     "preview": "node scripts/sync-shared.mjs && vite preview",
     "lint": "eslint .",
     "game:validate": "node scripts/sync-shared.mjs && node scripts/game-validate.mjs",
-    "test": "node tests/phase1.test.mjs"
+    "test": "node tests/phase1.test.mjs && node tests/phase15.test.mjs"
   },
   "dependencies": {
     "react": "^19.0.0",

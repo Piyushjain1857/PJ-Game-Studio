@@ -1,155 +1,109 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
-<head>
-
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <title>Rock Paper Scissors | Neon Edition</title>
 
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css" />
     <script defer src="../../shared/core/runtime.js"></script>
     <script defer src="../../shared/sdk/platform.js"></script>
     <script defer src="script.js"></script>
-</head>
+  </head>
 
-
-<body>
-
+  <body>
     <!-- Animated Background -->
 
     <div class="background">
-
-        <span></span>
-        <span></span>
-        <span></span>
-        <span></span>
-        <span></span>
-        <span></span>
-
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
     </div>
 
     <!-- Main Card -->
 
     <div class="game-container">
+      <div class="header">
+        <h1 class="title">Rock Paper Scissors</h1>
 
-        <div class="header">
+        <p class="subtitle">Can you beat the computer?</p>
+      </div>
 
-            <h1 class="title">Rock Paper Scissors</h1>
+      <!-- Score -->
 
-            <p class="subtitle">Can you beat the computer?</p>
+      <div class="scoreboard">
+        <div class="score-card">
+          <h3>You</h3>
 
+          <h2 id="user-score">0</h2>
         </div>
 
-        <!-- Score -->
+        <div class="score-card">
+          <h3>Computer</h3>
 
-        <div class="scoreboard">
+          <h2 id="computer-score">0</h2>
+        </div>
+      </div>
 
-            <div class="score-card">
+      <!-- Choices -->
 
-                <h3>You</h3>
+      <div class="choices">
+        <button class="choice" data-choice="rock" aria-label="Rock">🪨</button>
 
-                <h2 id="user-score">0</h2>
+        <button class="choice" data-choice="paper" aria-label="Paper">
+          📄
+        </button>
 
-            </div>
+        <button class="choice" data-choice="scissors" aria-label="Scissors">
+          ✂️
+        </button>
+      </div>
 
-            <div class="score-card">
+      <!-- Battle -->
 
-                <h3>Computer</h3>
+      <div class="battle">
+        <div class="player">
+          <h4>You</h4>
 
-                <h2 id="computer-score">0</h2>
-
-            </div>
-
+          <div id="user-icon" class="battle-icon">
+            <span id="user-choice">❔</span>
+          </div>
         </div>
 
-        <!-- Choices -->
+        <div class="vs">VS</div>
 
-        <div class="choices">
+        <div class="player">
+          <h4>Computer</h4>
 
-            <button class="choice" data-choice="rock" aria-label="Rock">
-
-                🪨
-
-            </button>
-
-            <button class="choice" data-choice="paper" aria-label="Paper">
-
-                📄
-
-            </button>
-
-            <button class="choice" data-choice="scissors" aria-label="Scissors">
-
-                ✂️
-
-            </button>
-
+          <div id="computer-icon" class="battle-icon">
+            <span id="computer-choice">❔</span>
+          </div>
         </div>
+      </div>
 
-        <!-- Battle -->
+      <!-- Result -->
 
-        <div class="battle">
+      <div class="results">
+        <h2 id="result-text" role="status" aria-live="polite">Let's Play!</h2>
 
-            <div class="player">
+        <p id="round-message">Choose Rock, Paper or Scissors</p>
+      </div>
 
-                <h4>You</h4>
+      <!-- Controls -->
 
-                <div id="user-icon" class="battle-icon">
-                    <span id="user-choice">❔</span>
-                </div>
-
-            </div>
-
-            <div class="vs">
-
-                VS
-
-            </div>
-
-            <div class="player">
-
-                <h4>Computer</h4>
-
-                <div id="computer-icon" class="battle-icon">
-                    <span id="computer-choice">❔</span>
-                </div>
-
-            </div>
-
-        </div>
-
-        <!-- Result -->
-
-        <div class="results">
-
-            <h2 id="result-text" role="status" aria-live="polite">Let's Play!</h2>
-
-            <p id="round-message">Choose Rock, Paper or Scissors</p>
-
-        </div>
-
-        <!-- Controls -->
-
-        <div class="controls">
-
-            <button id="reset" class="reset-btn">
-
-                🔄 Reset Game
-
-            </button>
-
-        </div>
-        
+      <div class="controls">
+        <button id="reset" class="reset-btn">🔄 Reset Game</button>
+      </div>
     </div>
 
     <!-- Footer -->
 
     <footer class="footer">
-        <p>Made with <span class="heart">❤️</span> by Piyush Jain</p>
+      <p>Made with <span class="heart">❤️</span> by Piyush Jain</p>
     </footer>
-
-</body>
-
+  </body>
 </html>

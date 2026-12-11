@@ -3,7 +3,7 @@
    Tracks aggregate gameplay metrics without personal data or fake revenue.
    ========================================================================== */
 (function (global) {
-  'use strict';
+  "use strict";
 
   const PJ = (global.PJColorRush = global.PJColorRush || {});
 
@@ -17,7 +17,10 @@
     const s = PJ.Save.get();
     const st = s.stats;
     if (sessionStartMs > 0) {
-      const elapsed = Math.min(3600000, Math.max(0, Date.now() - sessionStartMs));
+      const elapsed = Math.min(
+        3600000,
+        Math.max(0, Date.now() - sessionStartMs),
+      );
       st.totalSessionMs += elapsed;
       sessionStartMs = 0;
     }
@@ -39,7 +42,11 @@
   function trackAdComplete(isRewarded, placement) {
     const s = PJ.Save.get();
     s.stats.adCompletions += 1;
-    if (isRewarded && placement && Object.prototype.hasOwnProperty.call(s.stats.rewardedUses, placement)) {
+    if (
+      isRewarded &&
+      placement &&
+      Object.prototype.hasOwnProperty.call(s.stats.rewardedUses, placement)
+    ) {
       s.stats.rewardedUses[placement] += 1;
     }
     PJ.Save.save();
@@ -55,13 +62,19 @@
     const s = PJ.Save.get();
     const st = s.stats;
     const games = Math.max(0, s.games);
-    const avgScore = games > 0 ? (st.totalScore / games).toFixed(1) : '0.0';
+    const avgScore = games > 0 ? (st.totalScore / games).toFixed(1) : "0.0";
     const avgSec = games > 0 ? Math.round(st.totalSessionMs / games / 1000) : 0;
     const clearRate =
       st.obstaclesEncountered > 0
-        ? Math.min(100, Math.round((st.obstaclesCleared / st.obstaclesEncountered) * 100))
+        ? Math.min(
+            100,
+            Math.round((st.obstaclesCleared / st.obstaclesEncountered) * 100),
+          )
         : 0;
-    const totalRewarded = Object.values(st.rewardedUses).reduce((a, b) => a + b, 0);
+    const totalRewarded = Object.values(st.rewardedUses).reduce(
+      (a, b) => a + b,
+      0,
+    );
     return {
       games,
       highScore: s.hi,
@@ -75,7 +88,7 @@
       adRequests: st.adRequests,
       adCompletions: st.adCompletions,
       adFailures: st.adFailures,
-      totalRewarded
+      totalRewarded,
     };
   }
 
@@ -85,6 +98,6 @@
     trackAdRequest,
     trackAdComplete,
     trackAdFail,
-    getSummary
+    getSummary,
   };
 })(window);

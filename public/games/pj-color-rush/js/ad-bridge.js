@@ -3,7 +3,7 @@
    Connects pause/stop-on-exit isolation while keeping monetization disabled.
    ========================================================================== */
 (function (global) {
-  'use strict';
+  "use strict";
 
   const PJ = (global.PJColorRush = global.PJColorRush || {});
   const Shared = global.PJShared || {};
@@ -13,7 +13,7 @@
     Shared.Core.registerStopHandler(() => {
       if (PJ.Game) {
         const st = PJ.Game.getState();
-        if (st === 'play' || st === 'ready') {
+        if (st === "play" || st === "ready") {
           PJ.Game.pause(false);
         }
       }
@@ -28,25 +28,26 @@
     async init() {
       bindRuntimeStop();
       if (Shared.SDK && Shared.SDK.notifyParentReady) {
-        Shared.SDK.notifyParentReady('pj-color-rush');
+        Shared.SDK.notifyParentReady("pj-color-rush");
       }
       if (Shared.Monetization && Shared.Monetization.init) {
         return Shared.Monetization.init();
       }
-      return { ok: true, enabled: false, mode: 'phase1-disabled' };
+      return { ok: true, enabled: false, mode: "phase1-disabled" };
     },
     isBusy: () => false,
-    getPlatformName: () => 'phase1-standalone',
-    getEnvironment: () => 'standalone',
+    getPlatformName: () => "phase1-standalone",
+    getEnvironment: () => "standalone",
     hasAdblock: () => false,
     canInterstitial: () => false,
     canRewarded: () => false,
     noteRunCompleted: () => {},
     showMidgame: (_runScore, next) => {
-      if (typeof next === 'function') next();
+      if (typeof next === "function") next();
     },
     showRewarded: (_placement, _onRewardEarned, onUnavailable) => {
-      if (typeof onUnavailable === 'function') onUnavailable('disabled_in_phase_1');
+      if (typeof onUnavailable === "function")
+        onUnavailable("disabled_in_phase_1");
       return false;
     },
     loadingStart: () => {},
@@ -54,6 +55,6 @@
     gameplayStart: () => {},
     gameplayStop: () => {},
     happytime: () => {},
-    syncDataSave: () => {}
+    syncDataSave: () => {},
   };
 })(window);
