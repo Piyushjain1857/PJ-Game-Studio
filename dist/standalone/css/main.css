@@ -1,0 +1,1093 @@
+/* ==========================================================================
+   PJ Color Rush — Stylesheet (PJ Game Studio)
+   Responsive mobile-first arcade UI with accessible native dialogs,
+   dynamic viewport sizing, safe-area support, and reduced-motion support.
+   ========================================================================== */
+
+:root {
+  color-scheme: dark;
+  --bg-deep: #07060f;
+  --bg-panel: rgba(15, 13, 36, 0.88);
+  --bg-card: #151232;
+  --bg-card-hover: #1e1947;
+  --border-subtle: #2e2963;
+  --border-bright: #5349a8;
+  --text-primary: #f6f7ff;
+  --text-muted: #b7b3e6;
+  --text-dim: #8a86bd;
+  --c-cyan: #00f0ff;
+  --c-magenta: #ff2d95;
+  --c-gold: #ffe600;
+  --c-violet: #9d4dff;
+  --c-green: #2dff9a;
+  --c-danger: #ff4b6e;
+  --target-size: 24px;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --shadow-glow-pink: 0 0 22px rgba(255, 45, 149, 0.42);
+  --shadow-glow-cyan: 0 0 18px rgba(0, 240, 255, 0.35);
+  --shadow-glow-gold: 0 0 20px rgba(255, 230, 0, 0.38);
+}
+
+@media (pointer: coarse) {
+  :root {
+    --target-size: 44px;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  min-block-size: 100dvh;
+  overflow: hidden;
+  background-color: var(--bg-deep);
+  color: var(--text-primary);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.45;
+  text-align: start;
+  overflow-wrap: break-word;
+  touch-action: none;
+  overscroll-behavior: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+canvas#game-canvas {
+  position: fixed;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  display: block;
+  touch-action: none;
+}
+
+/* Focus visibility */
+:where(button, [role="button"], a, input, select, summary):focus-visible {
+  outline: 3px solid var(--c-cyan);
+  outline-offset: 3px;
+}
+
+/* Visually hidden screen-reader utility */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+/* Target size minimum */
+:where(button, [role="button"]) {
+  min-block-size: var(--target-size);
+  min-inline-size: var(--target-size);
+  font: inherit;
+}
+
+/* ==========================================================================
+   Screens & Overlays
+   ========================================================================== */
+main#app-root {
+  position: relative;
+  inline-size: 100%;
+  block-size: 100dvh;
+}
+
+.scr {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: safe center;
+  gap: 12px;
+  padding-block: max(16px, env(safe-area-inset-top, 16px)) max(18px, env(safe-area-inset-bottom, 18px));
+  padding-inline: max(16px, env(safe-area-inset-left, 16px)) max(16px, env(safe-area-inset-right, 16px));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+  scrollbar-gutter: stable;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: scale(1.03);
+  transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s ease;
+}
+
+.scr.on {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: none;
+}
+
+.scr.dim {
+  background: rgba(7, 6, 15, 0.78);
+  backdrop-filter: blur(8px);
+}
+
+.scr-inner {
+  inline-size: min(100%, 480px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  margin-block: auto;
+}
+
+/* ==========================================================================
+   Branding & Typography
+   ========================================================================== */
+.studio-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(23, 20, 58, 0.85);
+  border: 1px solid var(--border-bright);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--c-cyan);
+}
+
+.logo {
+  margin: 0;
+  font-size: clamp(2.1rem, 4vw + 1.4rem, 3.6rem);
+  line-height: 1.02;
+  font-weight: 900;
+  text-align: center;
+  text-wrap: balance;
+  letter-spacing: 0.03em;
+  background: linear-gradient(90deg, var(--c-cyan), var(--c-magenta), var(--c-gold), var(--c-violet), var(--c-cyan));
+  background-size: 300% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 16px rgba(255, 45, 149, 0.45));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .logo {
+    animation: pj-flow 7s linear infinite;
+  }
+}
+
+h1.screen-title,
+h2.screen-title {
+  margin: 0;
+  font-size: clamp(1.5rem, 2.2vw + 1rem, 2rem);
+  font-weight: 900;
+  text-align: center;
+  text-wrap: balance;
+  letter-spacing: 0.03em;
+}
+
+.sub {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.92rem;
+  text-align: center;
+  text-wrap: pretty;
+}
+
+/* ==========================================================================
+   Splash Screen
+   ========================================================================== */
+.splash-orb {
+  inline-size: 112px;
+  block-size: 112px;
+  border-radius: 50%;
+  background: conic-gradient(var(--c-cyan), var(--c-magenta), var(--c-gold), var(--c-violet), var(--c-cyan));
+  display: grid;
+  place-items: center;
+  box-shadow: 0 0 32px rgba(0, 240, 255, 0.35);
+}
+
+.splash-orb span {
+  inline-size: 90px;
+  block-size: 90px;
+  border-radius: 50%;
+  background: var(--bg-deep);
+  display: grid;
+  place-items: center;
+  font-size: 2.3rem;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  color: var(--text-primary);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .splash-orb {
+    animation: pj-spin 2.4s linear infinite;
+  }
+  .splash-orb span {
+    animation: pj-spin 2.4s linear infinite reverse;
+  }
+}
+
+.load-track {
+  inline-size: min(240px, 72vw);
+  block-size: 6px;
+  border-radius: 999px;
+  background: #1d1a40;
+  overflow: hidden;
+}
+
+.load-fill {
+  display: block;
+  inline-size: 0%;
+  block-size: 100%;
+  background: linear-gradient(90deg, var(--c-cyan), var(--c-magenta), var(--c-gold));
+  transition: inline-size 0.25s ease-out;
+}
+
+/* ==========================================================================
+   Buttons & Pills
+   ========================================================================== */
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  color: #ffffff;
+  background: linear-gradient(135deg, var(--c-magenta), var(--c-violet));
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: var(--radius-md);
+  padding: 13px 22px;
+  min-inline-size: min(260px, 82vw);
+  min-block-size: 48px;
+  font-size: 1.02rem;
+  box-shadow: var(--shadow-glow-pink);
+  cursor: pointer;
+  transition: transform 0.12s ease, filter 0.12s ease, background-color 0.12s ease;
+}
+
+.btn:hover:not(:disabled) {
+  filter: brightness(1.14);
+}
+
+.btn:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.btn.primary-xl {
+  min-block-size: 56px;
+  font-size: 1.18rem;
+  letter-spacing: 0.08em;
+}
+
+.btn.alt {
+  background: #17143a;
+  border: 2px solid rgba(0, 240, 255, 0.45);
+  box-shadow: none;
+  min-inline-size: min(126px, 38vw);
+  padding: 11px 14px;
+  font-size: 0.92rem;
+}
+
+.btn.alt:hover:not(:disabled) {
+  background: #201c50;
+  border-color: var(--c-cyan);
+}
+
+.btn.gold {
+  background: linear-gradient(135deg, #ffae00, var(--c-gold));
+  color: #201300;
+  border-color: rgba(255, 255, 255, 0.35);
+  box-shadow: var(--shadow-glow-gold);
+}
+
+.btn.cyan {
+  background: linear-gradient(135deg, #00b8ff, var(--c-cyan));
+  color: #021a24;
+  border-color: rgba(255, 255, 255, 0.4);
+  box-shadow: var(--shadow-glow-cyan);
+}
+
+.btn.green {
+  background: linear-gradient(135deg, #00c46c, var(--c-green));
+  color: #002112;
+  border-color: rgba(255, 255, 255, 0.35);
+  box-shadow: 0 0 18px rgba(45, 255, 154, 0.35);
+}
+
+.btn.danger {
+  background: rgba(255, 75, 110, 0.16);
+  border: 2px solid rgba(255, 75, 110, 0.7);
+  color: #ffd6df;
+  box-shadow: none;
+}
+
+.btn.full {
+  inline-size: 100%;
+  min-inline-size: 0;
+}
+
+.btn.compact {
+  min-inline-size: 0;
+  min-block-size: 38px;
+  padding: 8px 12px;
+  font-size: 0.82rem;
+  border-radius: var(--radius-sm);
+}
+
+.badge-dot {
+  position: absolute;
+  inset-block-start: -5px;
+  inset-inline-end: -5px;
+  inline-size: 14px;
+  block-size: 14px;
+  border-radius: 50%;
+  background: var(--c-gold);
+  border: 2px solid var(--bg-deep);
+  box-shadow: 0 0 8px var(--c-gold);
+}
+
+.row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+  inline-size: 100%;
+}
+
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  inline-size: min(100%, 340px);
+}
+
+.menu-grid .btn.alt {
+  inline-size: 100%;
+  min-inline-size: 0;
+}
+
+/* ==========================================================================
+   Panels, Summary Cards & Lists
+   ========================================================================== */
+.panel {
+  inline-size: 100%;
+  background: var(--bg-panel);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+}
+
+.panel p {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.92rem;
+  text-wrap: pretty;
+}
+
+.player-pill {
+  inline-size: min(100%, 340px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 14px;
+  background: rgba(21, 18, 50, 0.82);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  font-size: 0.86rem;
+}
+
+.xp-bar {
+  inline-size: 100%;
+  block-size: 6px;
+  background: #1b1740;
+  border-radius: 999px;
+  overflow: hidden;
+  margin-block-start: 4px;
+}
+
+.xp-fill {
+  block-size: 100%;
+  background: linear-gradient(90deg, var(--c-cyan), var(--c-green));
+  transition: inline-size 0.3s ease;
+}
+
+.coin-tag {
+  color: var(--c-gold);
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.score-hero {
+  font-size: clamp(2.8rem, 6vw + 1rem, 4rem);
+  font-weight: 900;
+  line-height: 1;
+  text-shadow: 0 0 22px rgba(0, 240, 255, 0.65);
+}
+
+.new-best-pill {
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(255, 230, 0, 0.16);
+  border: 1px solid var(--c-gold);
+  color: var(--c-gold);
+  font-weight: 900;
+  font-size: 0.82rem;
+  letter-spacing: 0.08em;
+}
+
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  inline-size: 100%;
+}
+
+.stat-box {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 8px 6px;
+  text-align: center;
+}
+
+.stat-box small {
+  display: block;
+  color: var(--text-dim);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.stat-box strong {
+  font-size: 1.05rem;
+  color: var(--text-primary);
+}
+
+/* ==========================================================================
+   Skin Store Grid
+   ========================================================================== */
+.store-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  inline-size: 100%;
+  gap: 10px;
+}
+
+.skin-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(108px, 1fr));
+  gap: 10px;
+  inline-size: 100%;
+  max-block-size: min(56dvh, 460px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+  padding: 4px;
+}
+
+.skin-card {
+  background: var(--bg-card);
+  border: 2px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 10px 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  text-align: center;
+  cursor: pointer;
+  transition: transform 0.12s ease, border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.skin-card:hover {
+  background: var(--bg-card-hover);
+  border-color: var(--border-bright);
+}
+
+.skin-card.equipped {
+  border-color: var(--c-cyan);
+  box-shadow: var(--shadow-glow-cyan);
+}
+
+.skin-card.selected {
+  border-color: #ffffff;
+  background: #231e54;
+}
+
+.skin-card.trial {
+  border-color: var(--c-gold);
+  box-shadow: var(--shadow-glow-gold);
+}
+
+.skin-card canvas {
+  inline-size: 56px;
+  block-size: 56px;
+  display: block;
+}
+
+.skin-name {
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.skin-status {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.skin-card.equipped .skin-status {
+  color: var(--c-cyan);
+}
+
+.skin-card.locked .skin-status {
+  color: var(--c-gold);
+}
+
+.skin-preview-box {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-bright);
+  border-radius: var(--radius-md);
+  inline-size: 100%;
+}
+
+.skin-preview-box canvas {
+  inline-size: 72px;
+  block-size: 72px;
+  flex: 0 0 auto;
+  border-radius: var(--radius-sm);
+  background: #090818;
+}
+
+/* ==========================================================================
+   Daily Rewards, Missions, Achievements & Stats Lists
+   ========================================================================== */
+.daily-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(84px, 1fr));
+  gap: 8px;
+  inline-size: 100%;
+}
+
+.day-tile {
+  background: var(--bg-card);
+  border: 2px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 10px 6px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.day-tile.day7 {
+  grid-column: 1 / -1;
+  background: linear-gradient(135deg, rgba(255, 174, 0, 0.14), rgba(157, 77, 255, 0.16));
+}
+
+.day-tile.claimed {
+  opacity: 0.6;
+  border-color: var(--c-green);
+}
+
+.day-tile.current {
+  border-color: var(--c-gold);
+  box-shadow: var(--shadow-glow-gold);
+}
+
+.list-scroll {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-block-size: min(55dvh, 420px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+}
+
+.mission-row,
+.ach-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+}
+
+.mission-row.done,
+.ach-row.done {
+  border-color: rgba(45, 255, 154, 0.55);
+}
+
+.mission-meta {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+}
+
+.mission-meta strong {
+  display: block;
+  font-size: 0.9rem;
+}
+
+.mission-meta small {
+  display: block;
+  color: var(--text-muted);
+  font-size: 0.78rem;
+}
+
+.prog-track {
+  margin-block-start: 6px;
+  inline-size: 100%;
+  block-size: 6px;
+  background: #0b091c;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.prog-fill {
+  block-size: 100%;
+  background: linear-gradient(90deg, var(--c-cyan), var(--c-magenta));
+}
+
+.tab-bar {
+  display: flex;
+  gap: 8px;
+  inline-size: 100%;
+}
+
+.tab-btn {
+  flex: 1 1 0;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-muted);
+  border-radius: var(--radius-sm);
+  padding: 8px 10px;
+  font-weight: 800;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.tab-btn[aria-selected="true"] {
+  background: #231e57;
+  border-color: var(--c-cyan);
+  color: var(--text-primary);
+}
+
+/* ==========================================================================
+   In-Game HUD
+   ========================================================================== */
+#hud {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.2s ease, visibility 0.2s ease;
+}
+
+#hud.on {
+  opacity: 1;
+  visibility: visible;
+}
+
+.hud-top {
+  position: absolute;
+  inset-block-start: max(10px, env(safe-area-inset-top, 10px));
+  inset-inline: max(12px, env(safe-area-inset-left, 12px)) max(12px, env(safe-area-inset-right, 12px));
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.hud-left {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-weight: 800;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.hud-score-wrap {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-start: max(8px, env(safe-area-inset-top, 8px));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  pointer-events: none;
+}
+
+#hud-score {
+  font-size: clamp(2.4rem, 4vw + 1.2rem, 3.2rem);
+  font-weight: 900;
+  line-height: 1;
+  text-shadow: 0 0 18px rgba(0, 240, 255, 0.7);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  #hud-score.pop {
+    animation: pj-pop 0.24s ease-out;
+  }
+}
+
+#hud-combo {
+  margin-block-start: 4px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: rgba(255, 45, 149, 0.22);
+  border: 1px solid rgba(255, 45, 149, 0.75);
+  color: #fff;
+  font-size: 0.78rem;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+#hud-combo-bar {
+  inline-size: 46px;
+  block-size: 4px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+#hud-combo-bar i {
+  display: block;
+  block-size: 100%;
+  background: var(--c-gold);
+}
+
+.hud-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+#hud-coins {
+  color: var(--c-gold);
+  font-weight: 900;
+  font-size: 0.92rem;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: rgba(16, 14, 36, 0.78);
+  border: 1px solid rgba(255, 230, 0, 0.35);
+}
+
+.hud-btn {
+  pointer-events: auto;
+  inline-size: 44px;
+  block-size: 44px;
+  border-radius: 12px;
+  border: 2px solid rgba(0, 240, 255, 0.55);
+  background: rgba(23, 20, 58, 0.85);
+  color: #ffffff;
+  font-size: 1rem;
+  font-weight: 900;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+#hud.on .hud-btn {
+  pointer-events: auto;
+}
+
+/* Bottom-right active Prism Shift orb button */
+#hud-shift-btn {
+  position: absolute;
+  inset-block-end: max(22px, env(safe-area-inset-bottom, 22px));
+  inset-inline-end: max(18px, env(safe-area-inset-right, 18px));
+  pointer-events: auto;
+  min-inline-size: 74px;
+  min-block-size: 74px;
+  padding: 8px;
+  border-radius: 50%;
+  border: 2px solid var(--c-cyan);
+  background: radial-gradient(circle at 35% 30%, rgba(0, 240, 255, 0.32), rgba(16, 14, 36, 0.92));
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  font-size: 0.72rem;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  box-shadow: 0 0 18px rgba(0, 240, 255, 0.45);
+  cursor: pointer;
+  transition: transform 0.12s ease, opacity 0.2s ease;
+}
+
+#hud-shift-btn:disabled {
+  opacity: 0.35;
+  box-shadow: none;
+  border-color: var(--border-subtle);
+  cursor: default;
+}
+
+#hud-shift-btn:active:not(:disabled) {
+  transform: scale(0.92);
+}
+
+#hud-color-pill {
+  position: absolute;
+  inset-block-end: max(24px, env(safe-area-inset-bottom, 24px));
+  inset-inline-start: max(16px, env(safe-area-inset-left, 16px));
+  padding: 7px 12px;
+  border-radius: 999px;
+  background: rgba(16, 14, 36, 0.85);
+  border: 2px solid var(--c-cyan);
+  font-size: 0.78rem;
+  font-weight: 900;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Tutorial & Ready prompt */
+#hud-hint {
+  position: absolute;
+  inset-inline: 16px;
+  inset-block-end: 24%;
+  margin-inline: auto;
+  max-inline-size: 340px;
+  text-align: center;
+  padding: 12px 16px;
+  border-radius: var(--radius-md);
+  background: rgba(12, 10, 30, 0.86);
+  border: 1px solid rgba(0, 240, 255, 0.55);
+  font-weight: 800;
+  font-size: 0.94rem;
+  letter-spacing: 0.03em;
+  color: var(--text-primary);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.2s ease, visibility 0.2s ease;
+}
+
+#hud-hint.on {
+  opacity: 1;
+  visibility: visible;
+}
+
+#hud-banner {
+  position: absolute;
+  inset-inline: 16px;
+  inset-block-start: max(92px, calc(env(safe-area-inset-top, 12px) + 78px));
+  margin-inline: auto;
+  max-inline-size: 320px;
+  text-align: center;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: rgba(16, 14, 42, 0.88);
+  border: 1px solid var(--c-gold);
+  color: var(--c-gold);
+  font-weight: 900;
+  font-size: 0.82rem;
+  letter-spacing: 0.08em;
+  opacity: 0;
+  transform: translateY(-8px);
+  transition: opacity 0.22s ease, transform 0.22s ease;
+}
+
+#hud-banner.on {
+  opacity: 1;
+  transform: none;
+}
+
+/* ==========================================================================
+   Toast & Ad Overlay
+   ========================================================================== */
+#toast {
+  position: fixed;
+  inset-inline-start: 50%;
+  inset-block-start: max(68px, env(safe-area-inset-top, 16px));
+  transform: translate(-50%, -20px);
+  background: #17143a;
+  border: 2px solid var(--c-gold);
+  border-radius: var(--radius-md);
+  padding: 10px 16px;
+  font-weight: 800;
+  font-size: 0.9rem;
+  z-index: 40;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  max-inline-size: 90vw;
+  text-align: center;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55);
+  transition: opacity 0.22s ease, transform 0.22s ease, visibility 0.22s ease;
+}
+
+#toast.on {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
+}
+
+#ad-blocker-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: rgba(7, 6, 15, 0.86);
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  text-align: center;
+}
+
+#ad-blocker-overlay[hidden] {
+  display: none;
+}
+
+/* ==========================================================================
+   Native Modal Dialogs (Accessible Top Layer)
+   ========================================================================== */
+dialog.pj-dialog {
+  inline-size: min(92vw, 400px);
+  margin: auto;
+  padding: 20px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-bright);
+  background: #131030;
+  color: var(--text-primary);
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.72);
+}
+
+dialog.pj-dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog.pj-dialog::backdrop {
+  background: rgba(5, 4, 12, 0.78);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+dialog.pj-dialog h2 {
+  margin: 0 0 8px;
+  font-size: 1.3rem;
+  text-wrap: balance;
+}
+
+dialog.pj-dialog p {
+  margin: 0 0 16px;
+  color: var(--text-muted);
+  font-size: 0.94rem;
+}
+
+.dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.dialog-actions .btn {
+  min-inline-size: 104px;
+  flex: 1 1 0;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* ==========================================================================
+   Keyframes & Reduced Motion / Forced Colors
+   ========================================================================== */
+@keyframes pj-flow {
+  to {
+    background-position: 300% 0;
+  }
+}
+
+@keyframes pj-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes pj-pop {
+  40% {
+    transform: scale(1.28);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scr,
+  #hud,
+  #hud-hint,
+  #hud-banner,
+  #toast,
+  .btn {
+    transition-property: opacity;
+    transition-duration: 0.08s;
+  }
+  .scr {
+    transform: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .btn,
+  .skin-card,
+  .panel,
+  .hud-btn,
+  #hud-shift-btn,
+  dialog.pj-dialog {
+    border: 2px solid ButtonText;
+    background: Canvas;
+    color: CanvasText;
+  }
+  .logo {
+    color: CanvasText;
+    background: none;
+    filter: none;
+  }
+  :where(button, [role="button"]):focus-visible {
+    outline: 3px solid Highlight;
+  }
+}
